@@ -76,7 +76,7 @@ claude-share{--claude-color:#fff;--claude-background:rgba(29,32,53,.62);--claude
   <h1 id="logo" class="block"><span>Kitchen Table</span><span>Grand Prix</span></h1>
   <nav id="titleNav" hidden>
     <div class="pair"><button class="go" id="play">Kart<small>Goodies, jumps and mischief</small></button><button class="go sporty" id="playSport">Motorsport<small>Real grip, gears and rewind</small></button></div>
-    <button type="button" class="go plain" id="titleFriends"><svg viewBox="0 0 32 24" fill="currentColor" aria-hidden="true"><circle cx="11" cy="6.500" r="4.500"/><path d="M2 21c0-5.500 4-8 9-8s9 2.500 9 8z"/><circle cx="22.500" cy="7.500" r="3.700"/><path d="M22 20.500c0-3.300-1-5.700-2.700-7.200 1-.4 2.100-.6 3.200-.6 4.300 0 7.500 2.200 7.500 7.800z"/></svg>Race with friends</button>
+    <div class="more"><button type="button" class="go plain" id="titleFriends"><svg viewBox="0 0 32 24" fill="currentColor" aria-hidden="true"><circle cx="11" cy="6.500" r="4.500"/><path d="M2 21c0-5.500 4-8 9-8s9 2.500 9 8z"/><circle cx="22.500" cy="7.500" r="3.700"/><path d="M22 20.500c0-3.300-1-5.700-2.700-7.200 1-.4 2.100-.6 3.200-.6 4.300 0 7.500 2.200 7.500 7.800z"/></svg>Race with friends</button><button type="button" class="go plain" id="titleBig" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Full screen</span></button></div>
     <p id="titleSay" hidden>Your best laps and tracks came along.</p>
   </nav>
 </main>
@@ -390,7 +390,7 @@ body.sport:not(.touch) #rewind{bottom:calc(var(--b) + 20px)}body.sport:not(.touc
 /* racing with friends */
 #goRow{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:10px}@media (orientation:portrait),(min-height:521px){#goRow #start{padding:0 6px}#goRow #start.long{font-size:clamp(19px,5.7vw,24px);line-height:1.05}}
 #friends{display:grid;align-content:center;justify-items:center;gap:3px;min-height:60px;font-size:13px;line-height:1}#friends svg{width:30px;height:23px}#friends2{display:none}
-#titleFriends{display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px}#titleFriends svg{width:29px;height:22px}
+#titleFriends,#titleBig:not([hidden]){display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px}#titleFriends svg{width:29px;height:22px}#titleBig svg{width:20px;height:20px;flex:none}.more{display:grid;gap:14px}
 #roomTrack{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 9px;padding:6px;border-radius:15px;background:rgba(80,0,8,.42)}#roomTrack:not(:disabled):active{background:rgba(80,0,8,.62)}#roomTrack:disabled{cursor:default}
 #roomTrack .top{flex:none;width:84px;aspect-ratio:176/124;border-radius:10px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.55)}#roomTrack svg{display:block;width:100%;height:100%}#roomTrack .what{flex:1;min-width:0}#roomIs{display:block;font:400 clamp(19px,5.6vw,24px)/1.12 var(--toy);white-space:nowrap;padding-right:3px}#roomTrack small{display:block;margin-top:2px;font-size:13.5px;line-height:1.25;font-weight:600}
 #roomTrack u{flex:none;text-decoration:none;font-weight:800;font-size:14px;height:38px;line-height:38px;padding:0 13px;border-radius:11px;background:var(--milk);color:var(--ink);box-shadow:0 3px 0 #cfc6b4}
@@ -407,6 +407,7 @@ body.sport:not(.touch) #rewind{bottom:calc(var(--b) + 20px)}body.sport:not(.touc
 .net #rewind,.net #keyTip2 span:nth-child(4){display:none!important}.net #rows em{min-width:3.5em;white-space:nowrap}
 #awayBox{z-index:7}#titleSay{margin:0;justify-self:center;padding:9px 15px;border-radius:12px;background:var(--milk);font-weight:700;text-align:center;box-shadow:0 4px 0 #cfc6b4}
 #howTo{margin:4px 0 0;padding:12px 16px 13px;border-radius:14px;background:var(--milk);font-size:15px;line-height:1.35;box-shadow:0 4px 0 rgba(29,32,53,.24)}#howTo b{display:block;margin-bottom:3px;font-weight:800}#howTo span{display:block;padding:3px 0}
+#steps{list-style:none;margin:6px 0 0;padding:12px 16px 11px;border-radius:14px;background:var(--milk);font-weight:800;font-size:17px;box-shadow:0 4px 0 rgba(29,32,53,.24)}#steps li{display:flex;align-items:center;gap:12px;padding:7px 0;opacity:.75}#steps li::before{content:"";box-sizing:border-box;flex:none;width:20px;height:20px;border-radius:50%;border:4px solid #d9cfbd;border-top-color:var(--ink);animation:round 1s linear infinite}#steps li.ok{opacity:1}#steps li.ok::before{animation:none;border:0;background:#2fa36b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 10.500l3 3 6-7'/%3E%3C/svg%3E")}#steps li.fine{padding:6px 0 0;font-size:12.5px;font-weight:600}#steps li.fine::before{display:none}@keyframes round{to{transform:rotate(1turn)}}@media (prefers-reduced-motion:reduce){#steps li::before{animation-duration:4s}}#awayBox .btns{display:flex;flex-wrap:wrap}#awayGo{flex:1 0 100%}#awayCopy,#awayNo{flex:1 1 0;width:auto;font-size:16px;padding:0 6px}
 @media (orientation:portrait) and (max-height:700px){.seat{min-height:44px}#seats{gap:7px}#crew{gap:8px;padding-bottom:16px}#nick{height:40px}#room .seg button{min-height:36px}}
 @media (max-width:399px),(orientation:landscape) and (max-height:520px){#mySeat{padding-right:6px}.seat u{width:24px;padding:0;text-align:center;font-size:0}.seat u::after{content:"›";font:800 21px/26px var(--txt)}}
 @media (max-width:359px){#seats{gap:7px}.seat{padding:4px 7px;gap:6px}.seat svg{width:34px;height:20px}.seat b{font-size:14.5px}.seat small{font-size:12px}#room .seg button{font-size:13px}#waBtn{font-size:18px}#copyBtn{padding:0 10px;font-size:14px}}
@@ -421,12 +422,12 @@ body.sport:not(.touch) #rewind{bottom:calc(var(--b) + 20px)}body.sport:not(.touc
   #room .card{margin:calc(-8px - var(--t)) calc(-8px - var(--r)) calc(-8px - var(--b)) 0;padding:calc(var(--t) + 8px) calc(var(--r) + 12px) calc(var(--b) + 12px) 18px}#room .seg{margin-bottom:clamp(5px,calc(var(--H)*.02),9px);padding:3px}#room .seg button{min-height:clamp(28px,calc(var(--H)*.098),38px);font-size:13px}#roomTrack{margin-bottom:clamp(5px,calc(var(--H)*.02),9px);padding:5px}#roomTrack .top{width:clamp(58px,calc(var(--H)*.215),92px)}#roomIs{font-size:clamp(17px,calc(var(--H)*.06),24px)}#roomTrack small{font-size:12.5px;margin-top:1px}#roomTrack u{height:32px;line-height:32px;font-size:13px}
   #roomSay{font-size:13.5px;line-height:1.2;margin-bottom:clamp(5px,calc(var(--H)*.02),9px)}#inviteRow{margin-bottom:clamp(7px,calc(var(--H)*.028),12px);gap:8px}#waBtn,#waBtn.plain,#copyBtn{min-height:clamp(34px,calc(var(--H)*.115),46px)}#waBtn{font-size:17px}#waBtn.plain,#copyBtn{font-size:14px}#room .go#roomGo{min-height:clamp(38px,calc(var(--H)*.13),52px);font-size:clamp(17px,calc(var(--H)*.062),23px)}#room .go.plain#roomGo{font-size:15px}
   #room .bar h2{font-size:clamp(19px,calc(var(--H)*.075),30px)}#crew{gap:7px;padding-bottom:12px}#nick{height:38px;font-size:16px}.seat{min-height:clamp(40px,calc(var(--H)*.14),50px);padding:3px 8px}.seat b{font-size:14.5px}.seat small{font-size:12px}.seat svg{width:36px;height:21px}.seat.free{padding-left:11px}#seats{gap:7px}
-  #titleFriends{font-size:15px;min-height:clamp(36px,calc(var(--H)*.12),46px)}#title nav{gap:10px}#paused p{margin:-2px 0 8px;font-size:14px}#howTo{display:none}#paused .btns:has(#restart[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+  #titleFriends,#titleBig:not([hidden]){font-size:15px;min-height:clamp(36px,calc(var(--H)*.12),46px);gap:8px;padding:0 6px}.more{gap:10px}.more:has(#titleBig:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}#title nav{gap:10px}#paused p{margin:-2px 0 8px;font-size:14px}#howTo{display:none}#steps{margin-top:1px;padding:6px 12px;font-size:14px}#steps li{padding:clamp(2px,calc(var(--H)*.014),6px) 0;gap:9px}#steps li::before{width:17px;height:17px;border-width:3px}#steps li.fine{padding:3px 0 0;font-size:11.5px}#paused .btns:has(#restart[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 <section id="room" class="screen book" aria-label="Race with friends" hidden>
   <div class="bar"><button class="round" id="roomBack" aria-label="Leave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg></button><h2 class="block" id="roomTitle">Race with friends</h2></div>
-  <div id="crew"><form id="nameRow"><label for="nick">Your name</label><input id="nick" type="text" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Your friends will see it"></form><div id="seats"></div><div id="howTo" hidden></div></div>
+  <div id="crew"><form id="nameRow"><label for="nick">Your name</label><input id="nick" type="text" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Your friends will see it"></form><div id="seats"></div><div id="howTo" hidden></div><ol id="steps" hidden></ol></div>
   <div class="card">
     <button type="button" id="roomTrack" aria-label="Track. Tap to change"><span class="top"></span><span class="what"><b id="roomIs"></b><small id="roomFacts"></small><small id="roomHow"></small></span><u>Change</u></button>
     <div id="roomSet"><div class="seg" id="roomStyle" role="group" aria-label="Driving style"><button type="button" data-s="kart">Kart</button><button type="button" data-s="sport">Motorsport</button></div><div class="seg" id="roomVs" role="group" aria-label="Rivals in the free places"><button type="button" data-v="none">No rivals</button><button type="button" data-v="mild">Mild</button><button type="button" data-v="spicy">Spicy</button><button type="button" data-v="hot">Extra hot</button><button type="button" data-v="fire">Inferno</button></div></div>
@@ -435,7 +436,7 @@ body.sport:not(.touch) #rewind{bottom:calc(var(--b) + 20px)}body.sport:not(.touc
     <button type="button" class="go" id="roomGo">Start the race</button>
   </div>
 </section>
-<section id="awayBox" class="screen sheet" aria-label="Race with friends" hidden><div class="card"><h2 class="block">Race with friends</h2><p>Phones can only find each other from the game’s own website. It’s the same game, and your best laps and tracks come along.</p><div class="btns"><a class="go" id="awayGo" target="_blank" rel="noopener">Open the website</a><button type="button" class="go plain" id="awayNo">Not now</button></div></div></section>
+<section id="awayBox" class="screen sheet" aria-labelledby="awayName" hidden><div class="card"><h2 class="block" id="awayName">Race with friends</h2><p id="awaySay"></p><div class="btns"><a class="go" id="awayGo" target="_blank" rel="noopener">Open the website</a><button type="button" class="go plain" id="awayCopy">Copy the address</button><button type="button" class="go plain" id="awayNo">Not now</button></div></div></section>
 <section id="paused" class="screen sheet" aria-label="Paused" hidden><div class="card"><h2 class="block" id="pausedIs">Paused</h2><p id="pausedSay" hidden>The race goes on without you.</p><div class="btns"><button class="go" id="resume">Keep racing</button><div class="two"><button class="go plain" id="restart">Restart</button><button class="go plain" id="quit">Leave race</button></div><button class="go plain" id="pauseOptions">Options</button></div></div></section>
 <section id="options" class="screen sheet" aria-label="Options" hidden><div class="card"><h2 class="block">Options</h2><div id="optList"></div><div class="lvl" id="steerOpt" role="group" aria-label="Steering">Steering<small id="steerNote" role="status">Slide your thumb on the wheel</small><i id="tryIt" hidden></i><div class="seg"><button type="button" id="byThumb">Thumb</button><button type="button" id="byTilt">Tilt</button></div></div><div class="lvl" id="leanOpt" role="group" aria-label="Tilt strength" hidden>Tilt strength<small>Sharp turns fully with a small tilt</small><div class="seg"><button type="button" id="lean0">Gentle</button><button type="button" id="lean1">Normal</button><button type="button" id="lean2">Sharp</button></div></div><button class="go" id="closeOptions">Done</button></div></section>
 <section id="results" class="screen sheet" aria-label="Results" hidden><div class="card"><h2 class="block" id="resTitle">1st</h2><p id="resLine"></p><ol id="rows"></ol><div class="btns"><button class="go" id="next">Next</button><div class="two"><button class="go plain" id="again">Race again</button><button class="go plain" id="garageBtn">Change car</button></div></div></div></section>
@@ -4789,71 +4790,161 @@ const Steer = (() => {
 })();
 
 /* ---------- the line between phones ----------
-   One phone is the host. The others ring it with a short code, and it passes things on. A free exchange (PeerJS) introduces them;
-   after that the phones talk to each other directly. This file knows nothing about cars.   */
-const PHONE = { lib: ['peerjs.min.js', 'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js'], name: 'kitchen-gp-', v: '4a77e078', seats: 6 }, LETTERS = 'abcdefghjkmnpqrstuvwxyz23456789';
-const atHome = () => /^https?:$/.test(location.protocol) && !/claude|anthropic/.test(location.hostname) && !(window.claude && (window.claude.use || window.claude.hot)); // on the game's own website phones can reach each other; inside Claude they cannot
-const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), v => LETTERS[v % LETTERS.length]).join(''), cleanCode = s => { const c = String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); return c.length === 6 ? c : ''; };
+   One phone is the host; the others ring it with the code from the link. Every phone keeps a line open to a few free public post offices
+   (MQTT servers), and that gets through on any network. What they carry is sealed with a key made from the code, so only phones with the
+   link can read it. As soon as two phones also reach each other directly, they talk that way instead, because it is quicker.
+   This file knows nothing about cars.   */
+const PHONE = {
+  v: '5e8db6a8', seats: 6, meet: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'],
+  offices: [['wss://broker.emqx.io:8084/mqtt'], ['wss://broker.hivemq.com:8884/mqtt'], ['wss://test.mosquitto.org:8081/mqtt'], ['wss://mqtt.eclipseprojects.io/mqtt'], ['wss://public.cloud.shiftr.io', 'public', 'public']],
+};
+const LETTERS = 'abcdefghjkmnpqrstuvwxyz23456789', CODE = 10, atHome = () => /^https?:$/.test(location.protocol) && !/claude|anthropic/.test(location.hostname) && !(window.claude && (window.claude.use || window.claude.hot)); // on the game's own website phones can reach each other; inside Claude they cannot
+const newCode = (n = CODE) => Array.from(crypto.getRandomValues(new Uint8Array(n)), v => LETTERS[v % LETTERS.length]).join(''), cleanCode = s => { const c = String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); return c.length === CODE ? c : ''; };
+const TRYOUT = (() => { if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return {}; const q = new URLSearchParams(location.search), x = q.get('exchange'); return { x, way: q.get('way'), offices: x && x !== 'real' && x.split(',').map(a => ['ws://' + a + '/mqtt']) }; })(); // for trying it out on one computer
 
-// state: off, calling, waiting (the host does not answer yet), on, lost, offline, taken, cannot
-const Line = { peer: null, host: false, code: '', token: '', state: 'off', boss: null, links: new Map(), ringing: new Map(), off: 0, rtt: 0, marks: [], pinged: 0, next: 0, tries: 0, timer: 0, no: 0, tended: 0, patience: 8000, heard: () => {}, went: () => {}, change: () => {} };
+// state: off, calling, busy (no post office answers), offline, waiting (the host does not answer yet), on, lost, cannot
+const Line = { host: false, code: '', room: '', key: null, sid: '', call: 0, state: 'off', boss: null, links: new Map(), sids: new Map(), offices: [], will: null, farewell: null, off: 0, rtt: 0, marks: [], next: 0, no: 0, tended: 0, dark: 0, lit: 0, rung: 0, rings: 0, lostAt: 0, patience: 8000, heard: () => {}, went: () => {}, change: () => {} };
 function lineIs(state) { if (Line.state === state) return; Line.state = state; Line.change(state); }
-let phoneBook = null;
-const fetchPhone = () => phoneBook = phoneBook || PHONE.lib.reduce((p, src) => p.catch(() => new Promise((ok, no) => {
-  if (window.Peer) return ok(); const s = document.createElement('script'); s.src = src; s.onload = () => window.Peer ? ok() : no(new Error('lib')); s.onerror = () => { s.remove(); no(new Error('lib')); }; document.head.append(s);
-})), Promise.reject(new Error('lib'))).catch(e => { phoneBook = null; throw e; });
-const exchange = () => { const q = new URLSearchParams(location.search).get('exchange'); if (!q || !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return {}; const [host, port] = q.split(':'); return { host, port: +port, path: '/', secure: false, key: 'peerjs', config: { iceServers: [] } }; }; // for trying it out on one computer
 
-function openLine(host, code, token) { // host: open a room under this code. Otherwise: ring it
-  closeLine(); Object.assign(Line, { host, code, token: token || newCode() + newCode(), off: 0, rtt: 0, marks: [], tries: 0, patience: 8000 }); lineIs('calling'); connect(Line.no);
+/* ----- letters: sealed with the key from the link ----- */
+const utf8 = new TextEncoder(), utf8Back = new TextDecoder(), lay8 = (...a) => { const r = new Uint8Array(a.reduce((n, b) => n + b.length, 0)); let i = 0; for (const b of a) { r.set(b, i); i += b.length; } return r; };
+async function keysFor(code) { // the name of the room at the post offices, and the key to its letters. Neither gives the code away
+  const raw = await crypto.subtle.importKey('raw', utf8.encode(code), 'PBKDF2', false, ['deriveBits']), bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: utf8.encode('kitchen table grand prix'), iterations: 60000 }, raw, 384));
+  return { room: Array.from(bits.subarray(32), b => b.toString(16).padStart(2, '0')).join(''), key: await crypto.subtle.importKey('raw', bits.subarray(0, 32), 'AES-GCM', false, ['encrypt', 'decrypt']) };
 }
-async function connect(no) {
-  try { await fetchPhone(); } catch (e) { if (no === Line.no) { lineIs('offline'); again(() => connect(no), 3000); } return; } if (no !== Line.no) return; const { host, code, peer: old } = Line; Line.peer = Line.boss = null; if (old && !old.destroyed) old.destroy();
-  const opt = { debug: 0, token: Line.token, ...exchange() }, P = Line.peer = host ? new window.Peer(PHONE.name + code, opt) : new window.Peer(opt), mine = f => (...a) => { if (no === Line.no && P === Line.peer) f(...a); }, back = () => { if (P.destroyed) connect(no); else if (P.disconnected) P.reconnect(); }, alone = () => host ? !Line.links.size : !Line.boss || !Line.boss.up;
-  P.on('open', mine(() => { Line.tries = 0; if (host) lineIs('on'); else if (alone()) dial(); }));
-  P.on('connection', mine(c => { if (host) link(c); else c.close(); }));
-  P.on('disconnected', mine(() => again(back))); P.on('close', mine(() => again(back))); // from the exchange only: calls already made go on
-  P.on('error', mine(e => {
-    if (e.type === 'peer-unavailable') { if (alone()) { lineIs('waiting'); again(dial, 2200); } } else if (e.type === 'unavailable-id') { if (Line.tries > 7) lineIs('taken'); } else if (e.type === 'browser-incompatible') lineIs('cannot');
-    else { if (alone()) lineIs(navigator.onLine === false ? 'offline' : 'calling'); again(back); }
-  }));
-}
-function again(f, ms) { clearTimeout(Line.timer); const no = Line.no; Line.timer = setTimeout(() => { if (no === Line.no && Line.state !== 'off' && Line.state !== 'taken') f(); }, ms || Math.min(6000, 700 * 1.6 ** Line.tries++)); }
+async function sealUp(o) { const iv = crypto.getRandomValues(new Uint8Array(12)); return lay8(iv, new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, Line.key, utf8.encode(JSON.stringify(o))))); }
+const unseal = async b => JSON.parse(utf8Back.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, Line.key, b.slice(12))));
 
-function dial() { // a guest rings the host
-  const P = Line.peer; if (!P || Line.host) return; if (P.destroyed) return connect(Line.no); if (P.disconnected) { P.reconnect(); return again(dial, 1500); } if (!P.open) return again(dial, 1200); const old = Line.boss; Line.boss = null; if (old) old.c.close();
-  const c = P.connect(PHONE.name + Line.code, { reliable: false, serialization: 'json', metadata: Line.token }); if (!c) return again(dial, 1500); const L = Line.boss = { c, last: performance.now(), up: false }; if (Line.state !== 'waiting') lineIs('calling'); // every message arrives, though not always in order: each says when it was written
-  c.on('open', () => { if (Line.boss !== L) return; L.up = true; L.last = performance.now(); Line.marks = []; Line.pinged = Line.tries = 0; lineIs('on'); });
-  c.on('data', d => { if (Line.boss !== L) return; L.last = performance.now(); if (d && d.m === 'pong') clockIs(d); else if (d && typeof d === 'object') Line.heard(0, d); });
-  const gone = () => { if (Line.boss === L) hungUp(L); }; c.on('close', gone); c.on('error', gone); const late = n => again(() => { if (Line.boss !== L || L.up) return; const q = c.peerConnection; if (n < 3 && q && q.remoteDescription) return late(n + 1); lineIs('waiting'); dial(); }, 4500); late(0); // no answer: ring again. An answer, but no line yet: that can take longer
+/* ----- post offices: just enough MQTT 3.1.1 to put up a letter and to be handed one ----- */
+const sized = s => { const b = typeof s === 'string' ? utf8.encode(s) : s; return lay8([b.length >> 8, b.length & 255], b); }, placeOf = to => `kitchen-gp/${Line.room}/${to}`; // h: to the host. a: to all guests. Otherwise: to one guest
+const parcel = (head, ...a) => { const body = lay8(...a), size = []; let l = body.length; do { size.push(l % 128 | (l > 127 ? 128 : 0)); l = Math.floor(l / 128); } while (l); return lay8([head], size, body); };
+const newOffice = at => ({ at, name: new URL(at[0]).host, ws: null, up: false, tries: 0, timer: 0, born: 0, heard: 0, asked: 0, rest: null, bag: new Map(), bagged: 0 });
+function openOffice(P) {
+  const no = Line.no; clearTimeout(P.timer); shutOffice(P); P.born = performance.now(); let ws; try { ws = new WebSocket(P.at[0], 'mqtt'); } catch (e) { return lostOffice(P); } P.ws = ws; ws.binaryType = 'arraybuffer'; const mine = f => e => { if (P.ws === ws && no === Line.no) f(e); };
+  ws.onopen = mine(() => { const [, user, pass] = P.at; ws.send(parcel(16, sized('MQTT'), [4, user ? 198 : 6, 0, 120], sized('kgp' + newCode(16)), sized(placeOf(Line.host ? 'a' : 'h')), sized(Line.will), ...(user ? [sized(user), sized(pass)] : []))); }); // the will is put up by the office itself when this phone drops out
+  ws.onmessage = mine(e => readOffice(P, new Uint8Array(e.data))); ws.onclose = mine(() => lostOffice(P));
 }
-function hungUp(L) { Line.boss = null; const no = Line.no; try { L.c.close(); } catch (e) { /* already gone */ } if (L.up) Line.went(0); if (no !== Line.no) return; lineIs(L.up ? 'lost' : 'waiting'); again(dial, L.up ? 400 : 1500); }
-function link(c) { // somebody rings the host
-  const L = { c, id: ++Line.next, last: performance.now() }, gone = () => { if (Line.links.get(L.id) === L) { Line.links.delete(L.id); Line.went(L.id); } }; if (Line.links.size > 11) return c.close(); const who = String(c.metadata || ''), old = Line.ringing.get(who); if (old && !old.open) old.close(); Line.ringing.set(who, c); if (Line.ringing.size > 30) Line.ringing.clear(); // a phone that rang while this one slept has rung several times: only the last one counts
-  c.on('open', () => { L.last = performance.now(); Line.links.set(L.id, L); }); c.on('close', gone); c.on('error', gone);
-  c.on('data', d => { L.last = performance.now(); if (!d || typeof d !== 'object' || Line.links.get(L.id) !== L) return; if (d.m === 'ping') { if (c.open) c.send({ m: 'pong', a: d.a, h: performance.now() }); } else Line.heard(L.id, d); });
+function shutOffice(P, rude) { const ws = P.ws, up = P.up && !rude; P.ws = P.rest = null; P.up = false; P.asked = 0; P.bag.clear(); if (ws) try { ws.onopen = ws.onmessage = ws.onclose = null; if (up) ws.send(new Uint8Array([224, 0])); ws.close(); } catch (e) { /* already gone */ } }
+function lostOffice(P) {
+  const good = P.up && performance.now() - P.born > 4000, no = Line.no; shutOffice(P); for (const L of everyLink()) { L.ways.delete(P); if (L.way === P) L.way = null; } P.tries = good ? 0 : P.tries + 1;
+  clearTimeout(P.timer); P.timer = setTimeout(() => { if (no === Line.no) openOffice(P); }, good ? 150 : Math.min(25000, 700 * 1.7 ** P.tries) * (.8 + Math.random() * .4));
 }
-function cutOff(L) { Line.links.delete(L.id); try { L.c.close(); } catch (e) { /* already gone */ } } // without a word to the room
+function readOffice(P, b) {
+  P.heard = performance.now(); P.asked = 0; if (P.rest) { b = lay8(P.rest, b); P.rest = null; }
+  while (b.length > 1) {
+    let n = 0, i = 1, k = 1, whole = false; for (; i < b.length && i < 5; i++) { n += (b[i] & 127) * k; k *= 128; if (b[i] < 128) { whole = true; i++; break; } } if (!whole && i > 4 || n > 4e5) return lostOffice(P); if (!whole || b.length < i + n) break;
+    const kind = b[0] >> 4, d = b.subarray(i, i + n); b = b.subarray(i + n);
+    if (kind === 2) { if (d[1]) return lostOffice(P); const T = Line.host ? ['h'] : ['a', Line.sid]; P.ws.send(parcel(130, [0, 1], ...T.flatMap(t => [sized(placeOf(t)), [0]]))); } // welcome. Now: which letters are for this phone
+    if (kind === 9) { if (d.subarray(2).some(v => v > 2)) return lostOffice(P); P.up = true; P.tries = 0; if (Line.host) hail(P); else ringUp(P); tendLine(); }
+    if (kind === 3) { const t = 2 + (d[0] << 8 | d[1]), no = Line.no, ws = P.ws; unseal(d.slice(t)).then(o => { if (no === Line.no && P.ws === ws) opened(P, o); }).catch(() => {}); }
+  }
+  if (b.length) P.rest = b.slice();
+}
+function mail(P, to, o) { const no = Line.no; if (P.up) sealUp(o).then(b => { if (no === Line.no && P.up && P.ws.readyState === 1) P.ws.send(parcel(48, sized(placeOf(to)), b)); }).catch(() => {}); }
+function emptyBag(P) { // where cars are goes out ten times a second, the latest of each, in one letter
+  const now = performance.now(); if (!P.bag.size || now - P.bagged < 88 || !P.up || P.ws.bufferedAmount > 4000) return; P.bagged = now; const list = Array.from(P.bag.values(), m => [0, m]); P.bag.clear(); if (Line.host) mail(P, 'a', { s: '*', l: list }); else if (Line.boss) carry(Line.boss, P, list);
+}
+
+/* ----- links: one for each phone at the other end, with every way there is to reach it ----- */
+const newLink = (id, sid, call) => ({ id, sid, call, up: false, last: performance.now(), ways: new Map(), way: null, out: [], n: 0, got: 0, early: new Map(), owe: false, rtc: null, meets: 0, fails: 0, meetAt: 0 }), everyLink = () => Line.host ? [...Line.links.values()] : Line.boss ? [Line.boss] : [];
+const openWay = w => w.at ? w.up : w.readyState === 'open', living = L => Line.host ? Line.links.get(L.id) === L : Line.boss === L, wayOf = (L, w) => { let s = L.ways.get(w); if (!s) L.ways.set(w, s = { last: 0, rtt: 0, asked: 0, next: 0 }); return s; };
+function usual(L) { if (L.way && openWay(L.way)) return L.way; let best = null, t = -1; for (const [w, s] of L.ways) if (openWay(w) && s.last > t) { best = w; t = s.last; } return best; }
+function carry(L, w, list) { if (!openWay(w)) return; const o = { s: L.sid, c: L.call, k: L.got, l: list }; if (w === L.way) o.w = 1; L.owe = false; if (w.at) mail(w, Line.host ? L.sid : 'h', o); else try { w.send(JSON.stringify(o)); } catch (e) { /* it closed this very moment */ } }
+function vow(L, m) { const q = { n: ++L.n, m, at: performance.now(), tries: 0, size: JSON.stringify(m).length }, w = usual(L); L.out.push(q); if (w) carry(L, w, [[q.n, m]]); } // sent again until the other side has confirmed it, and handed over there in the right order
+function toss(L, m) { const w = usual(L); if (!w) return; if (!w.at) return carry(L, w, [[0, m]]); w.bag.set(m.c && m.c[0] ? m.c[0][0] : m.m, m); emptyBag(w); } // the next one is on its way already: no matter if this one is lost
+function spread(m, from) { const via = new Set(); for (const L of Line.links.values()) { const w = L.id === from ? null : usual(L); if (!w) continue; if (w.at) via.add(w); else carry(L, w, [[0, m]]); } for (const P of via) { P.bag.set(m.c && m.c[0] ? m.c[0][0] : m.m, m); emptyBag(P); } }
+function chase(L, now) { // not confirmed yet
+  if (!L.out.length) return; const w = usual(L), s = w && L.ways.get(w), base = 260 + 2 * (s && s.rtt || 150), list = []; let size = 0, worst = 0;
+  for (const q of L.out) { if (now - q.at < Math.min(2500, base * 1.5 ** q.tries)) continue; if (list.length && size + q.size > 12000) break; list.push([q.n, q.m]); size += q.size; q.at = now; worst = Math.max(worst, ++q.tries); }
+  if (list.length) for (const v of worst > 1 ? L.ways.keys() : w ? [w] : []) carry(L, v, list);
+}
+function opened(w, o) { if (!o || typeof o !== 'object' || Line.state === 'off') return; const list = (Array.isArray(o.l) ? o.l : []).filter(q => Array.isArray(q) && q[1] && typeof q[1].m === 'string').slice(0, 99); if (Line.host) fromGuest(w, o, list); else fromHost(w, o, list); }
+function fromGuest(w, o, list) {
+  const sid = String(o.s || ''), call = o.c | 0; let L = Line.sids.get(sid); if (!/^[a-z0-9]{8,24}$/.test(sid)) return; if (call < 0) { if (L) wayGone(L, w); return; } if (L && call < L.call) return; // the will of a phone that dropped out; a letter from an earlier call
+  if (list.some(q => q[1].m === '~ring') && (!L || call > L.call)) { if (L) { cutOff(L); Line.went(L.id); } if (Line.links.size > 11) return; L = newLink(++Line.next, sid, call); L.up = true; Line.links.set(L.id, L); Line.sids.set(sid, L); Line.rings++; }
+  if (!L || call > L.call) { if (w.at) mail(w, sid, { s: sid, c: call, l: [[0, { m: '~who' }]] }); return; } // this phone has been reloaded since: ring again
+  L.last = wayOf(L, w).last = performance.now(); if (o.w || !L.way) L.way = w; take(L, w, o, list);
+}
+function fromHost(w, o, list) {
+  const L = Line.boss, now = performance.now(); if (!L) return;
+  if (o.s === '*') { for (const [, m] of list) { if (m.m === '~here') { if (!L.up) ringUp(w); } else if (m.m === '~gone') wayGone(L, w); else if (m.m === '~off') { if (L.up) return hungUp(L); } else if (L.up && m.m[0] !== '~') { L.last = now; const s = L.ways.get(w); if (s) s.last = now; Line.heard(0, m); if (!living(L)) return; } } return; }
+  if (o.s !== L.sid || o.c !== L.call) return; if (list.some(q => q[1].m === '~who')) { if (L.up) hungUp(L); return; }
+  L.last = wayOf(L, w).last = now; if (!L.up) { L.up = true; L.way = w; L.meetAt = now + 500; Line.marks = []; lineIs('on'); if (!living(L)) return; } take(L, w, o, list);
+}
+function take(L, w, o, list) {
+  if (L.out.length && o.k > 0) L.out = L.out.filter(q => q.n > o.k);
+  for (const [n, m] of list) { if (!(n > 0)) { hearOne(L, w, m); if (!living(L)) return; continue; } L.owe = true; if (n > L.got && n < L.got + 900) L.early.set(n, m); }
+  while (L.early.has(L.got + 1)) { const m = L.early.get(++L.got); L.early.delete(L.got); hearOne(L, w, m); if (!living(L)) return; } if (L.owe) carry(L, w, []);
+}
+function hearOne(L, w, m) {
+  const now = performance.now(), s = L.ways.get(w); if (m.m[0] !== '~') return void Line.heard(L.id, m); if (m.m === '~ring') carry(L, w, [[0, { m: '~up' }]]); if (m.m === '~rtc') hearMeet(L, m);
+  if (m.m === '~ping' && Line.host) { if (s && m.r > 0) s.rtt = +m.r; carry(L, w, [[0, { m: '~pong', a: m.a, h: now }]]); } if (m.m === '~pong' && s && !Line.host) { const r = now - m.a; s.asked = 0; if (r >= 0 && r < 20000) s.rtt = s.rtt ? s.rtt * .7 + r * .3 : Math.max(1, r); clockIs(m); }
+}
+function wayGone(L, w) { L.ways.delete(w); if (L.way === w) L.way = null; const now = performance.now(); if (![...L.ways].some(([v, s]) => openWay(v) && now - s.last < 9000)) L.last = Math.min(L.last, now - Line.patience + 2500); } // the last way there was: not much more patience
+function cutOff(L) { cutMeet(L); Line.links.delete(L.id); if (Line.sids.get(L.sid) === L) Line.sids.delete(L.sid); } // without a word to the room
+
+/* ----- directly from phone to phone ----- */
+function cutMeet(L) { const q = L.rtc; L.rtc = null; if (!q) return; if (!q.met) L.fails++; if (q.ch) { L.ways.delete(q.ch); if (L.way === q.ch) L.way = null; } try { q.pc.close(); } catch (e) { /* already gone */ } }
+function newMeet(L, no) {
+  cutMeet(L); const pc = new RTCPeerConnection({ iceServers: TRYOUT.offices ? [] : [{ urls: PHONE.meet }] }), q = L.rtc = { pc, no, ch: null, at: performance.now() }; q.set = new Promise(ok => { q.ready = ok; }); const mine = f => e => { if (L.rtc === q && living(L)) f(e); };
+  pc.onicecandidate = mine(e => { if (e.candidate) vow(L, { m: '~rtc', no, i: e.candidate.toJSON() }); }); pc.onconnectionstatechange = mine(() => { if (pc.connectionState === 'failed' || pc.connectionState === 'closed') cutMeet(L); }); pc.ondatachannel = mine(e => { q.ch = e.channel; wireMeet(L, q); }); return q;
+}
+function wireMeet(L, q) { const c = q.ch, mine = f => e => { if (L.rtc === q && living(L)) f(e); }; c.onmessage = mine(e => { let o = null; try { o = JSON.parse(e.data); } catch (x) { return; } opened(c, o); }); c.onopen = mine(() => { q.met = true; L.fails = 0; wayOf(L, c); }); c.onclose = mine(() => cutMeet(L)); }
+function meetHost(L) { // a guest asks for it
+  if (TRYOUT.way === 'post' || !window.RTCPeerConnection || L.fails > 5) return; const no = ++L.meets, q = newMeet(L, no), pc = q.pc; q.ch = pc.createDataChannel('race', { ordered: false, maxRetransmits: 0 }); wireMeet(L, q);
+  pc.createOffer().then(d => pc.setLocalDescription(d)).then(() => { if (L.rtc === q) vow(L, { m: '~rtc', no, offer: pc.localDescription.sdp }); }).catch(() => { if (L.rtc === q) cutMeet(L); });
+}
+function hearMeet(L, m) {
+  if (TRYOUT.way === 'post' || !window.RTCPeerConnection) return; let q = L.rtc; const text = v => typeof v === 'string' && v.length < 20000, bad = () => { if (L.rtc === q) cutMeet(L); };
+  if (Line.host && text(m.offer)) { q = newMeet(L, m.no); const pc = q.pc; q.ready(pc.setRemoteDescription({ type: 'offer', sdp: m.offer })); q.set.then(() => pc.createAnswer()).then(d => pc.setLocalDescription(d)).then(() => { if (L.rtc === q && living(L)) vow(L, { m: '~rtc', no: m.no, answer: pc.localDescription.sdp }); }).catch(bad); return; }
+  if (!q || q.no !== m.no) return; if (!Line.host && text(m.answer)) { q.ready(q.pc.setRemoteDescription({ type: 'answer', sdp: m.answer })); q.set.catch(bad); } if (m.i && typeof m.i === 'object') q.set.then(() => q.pc.addIceCandidate(m.i)).catch(() => {});
+}
+
+/* ----- calling ----- */
+function openLine(host, code) { // host: open a room under this code. Otherwise: ring it
+  closeLine(); const no = Line.no, now = performance.now(); Object.assign(Line, { host, code, sid: newCode(12), call: 0, off: 0, rtt: 0, marks: [], patience: 8000, dark: now, lit: 0, rung: 0, rings: 0, lostAt: 0, tended: now }); if (!window.WebSocket || !(window.crypto && crypto.subtle)) return lineIs('cannot'); lineIs('calling');
+  keysFor(code).then(async k => { if (no !== Line.no) return; Line.room = k.room; Line.key = k.key; const will = await sealUp(host ? { s: '*', l: [[0, { m: '~gone' }]] } : { s: Line.sid, c: -1, l: [] }); if (no !== Line.no) return; Line.will = will; if (host) sealUp({ s: '*', l: [[0, { m: '~off' }]] }).then(b => { if (no === Line.no) Line.farewell = b; }); else callAnew(); Line.offices = (TRYOUT.offices || PHONE.offices).map(newOffice); for (const P of Line.offices) openOffice(P); }).catch(() => { if (no === Line.no) lineIs('cannot'); });
+}
+function callAnew() { const no = Line.no, L = Line.boss = newLink(0, Line.sid, ++Line.call); Line.farewell = null; sealUp({ s: L.sid, c: L.call, l: [[0, { m: 'bye' }]] }).then(b => { if (no === Line.no && Line.boss === L) Line.farewell = b; }); }
+function ringUp(P) { const L = Line.boss; if (!L || L.up) return; Line.rung = performance.now(); Line.rings++; for (const q of P ? [P] : Line.offices) if (q.up) mail(q, 'h', { s: L.sid, c: L.call, k: 0, l: [[0, { m: '~ring' }]] }); }
+function hail(P) { mail(P, 'a', { s: '*', l: [[0, { m: '~here' }]] }); } // the host is there: whoever is waiting rings at once
+function hungUp(L) { if (Line.boss !== L) return; const no = Line.no; cutMeet(L); callAnew(); Line.lostAt = performance.now(); if (L.up) Line.went(0); if (no !== Line.no) return; lineIs('lost'); ringUp(); }
 function clockIs(d) { // how far the host's clock is ahead of this one: the quickest answers are the most exact
   const now = performance.now(), rtt = now - d.a; if (!(rtt >= 0 && rtt < 5000) || typeof d.h !== 'number' || !isFinite(d.h)) return; const off = d.h + rtt / 2 - now, M = Line.marks;
   if (M.length && Math.abs(off - Line.off) > (rtt + Line.rtt) / 2 + 40) M.length = 0; M.push([rtt, off]); if (M.length > 14) M.shift(); // one of the two clocks stood still for a while: start afresh
   const best = M.reduce((a, b) => b[0] < a[0] ? b : a), gap = best[1] - Line.off; Line.rtt = best[0]; Line.off += M.length < 5 || Math.abs(gap) > 40 ? gap : gap * .25;
 }
 function post(m, to) { // host: to everybody, or to one. Guest: to the host
-  for (const L of Line.host ? to ? [Line.links.get(to)] : [...Line.links.values()] : [Line.boss]) if (L && L.c.open) try { L.c.send(m); } catch (e) { /* the line went dead this very moment, and is about to say so */ }
+  const loose = m.m === 's'; if (!Line.host) { const L = Line.boss; if (L && L.up) { if (loose) toss(L, m); else vow(L, m); } return; }
+  if (to) { const L = Line.links.get(to); if (L) vow(L, m); } else if (loose) spread(m, 0); else for (const L of Line.links.values()) vow(L, m);
 }
-function passOn(from, m) { for (const L of Line.links.values()) if (L.id !== from && L.c.open) try { L.c.send(m); } catch (e) { /* as above */ } }
+function passOn(from, m) { if (m.m === 's') spread(m, from); else for (const L of Line.links.values()) if (L.id !== from) vow(L, m); }
+
 function tendLine() { // several times a second, whatever else is going on
-  const now = performance.now(), nap = now - (Line.tended || now) > 2500, B = Line.boss; Line.tended = now; if (Line.state === 'off') return; if (nap) { for (const L of Line.links.values()) L.last = now; if (B) B.last = now; } // this phone was asleep or very busy: nobody else's fault
-  if (B && B.up && now - Line.pinged > (Line.marks.length < 8 ? 150 : 900)) { Line.pinged = now; post({ m: 'ping', a: now }); }
-  for (const L of [...Line.links.values()]) if (now - L.last > Line.patience + 1500) { cutOff(L); Line.went(L.id); } if (B && B.up && now - B.last > Line.patience) hungUp(B);
+  const now = performance.now(), nap = now - (Line.tended || now) > 2500, B = Line.boss; Line.tended = now; if (Line.state === 'off' || Line.state === 'cannot') return;
+  if (nap) { for (const L of everyLink()) { L.last = now; for (const s of L.ways.values()) if (s.asked) s.asked = now; } for (const P of Line.offices) if (P.asked) P.asked = now; } // this phone was asleep or very busy: nobody else's fault
+  for (const P of Line.offices) { if (P.ws && !P.up && now - P.born > 8000 || P.asked && now - P.asked > 7000) { lostOffice(P); continue; } if (P.up && !P.asked && now - P.heard > 25000) { P.asked = now; try { P.ws.send(new Uint8Array([192, 0])); } catch (e) { /* about to say so */ } } emptyBag(P); }
+  if (Line.offices.some(P => P.up)) { Line.dark = 0; Line.lit = Line.lit || now; } else { Line.lit = 0; Line.dark = Line.dark || now; }
+  const none = navigator.onLine === false ? 'offline' : now - Line.dark > 9000 ? 'busy' : 'calling';
+  if (Line.host) { for (const L of [...Line.links.values()]) if (now - L.last > Line.patience + 1500) { cutOff(L); Line.went(L.id); } lineIs(Line.lit || Line.links.size ? 'on' : none); }
+  else if (B && B.up) { if (now - B.last > Line.patience) return hungUp(B); pickWay(B, now); if (!B.rtc && now > B.meetAt) { B.meetAt = now + 12000 * (B.fails + 1); meetHost(B); } else if (B.rtc && (!B.rtc.ch || B.rtc.ch.readyState === 'connecting') && now - B.rtc.at > 25000) cutMeet(B); }
+  else if (B) { if (now - Line.rung > (now - (Line.lit || now) < 60000 ? 2000 : 4000)) ringUp(); if (!Line.lit) lineIs(none); else if (now - Math.max(Line.lit, Line.lostAt) > 2600) lineIs('waiting'); else if (Line.state !== 'lost') lineIs('calling'); }
+  for (const L of everyLink()) if (L.up) chase(L, now);
+}
+function pickWay(L, now) { // the guest keeps trying every way, and takes the quickest. The host answers the same way
+  const doubt = s => s.asked && (now - s.asked > Math.max(950, 3 * s.rtt + 400) && now - s.last > 700 || now - s.asked > 2200), cost = w => { const s = w && L.ways.get(w); return !s || !s.rtt || !openWay(w) ? 1e9 : (w.at ? s.rtt : s.rtt * .5 - 60) + (doubt(s) ? 9000 : 0) - (w === L.way ? 15 + s.rtt * .2 : 0); };
+  let best = L.way; for (const w of L.ways.keys()) if (cost(w) < cost(best)) best = w; L.way = best; const s0 = best && L.ways.get(best), worry = !s0 || doubt(s0), straight = best && !best.at, ch = L.rtc && L.rtc.ch;
+  for (const w of ch && ch.readyState === 'open' ? [...Line.offices, ch] : Line.offices) { if (!openWay(w)) continue; const s = wayOf(L, w); if (now < s.next) continue; s.next = now + (w === best ? Line.marks.length < 8 ? 150 : 800 : worry ? 400 : !w.at ? 500 : straight ? 8000 : 4000); s.asked = s.asked || now; carry(L, w, [[0, { m: '~ping', a: now, r: Math.round(s.rtt) }]]); }
 }
 function wakeLine(slept) { // back from another app
-  const P = Line.peer, B = Line.boss; if (Line.state === 'off' || !P) return; Line.tries = 0; if (P.destroyed) return void connect(Line.no); if (P.disconnected) P.reconnect(); else if (Line.host && slept > 3000 && P.open) { P.disconnect(); if (P.disconnected) P.reconnect(); } // the exchange may have given up on a sleeping phone without telling it
-  if (!Line.host) { if (!B || !B.up) again(dial, 300); else if (slept > 3000) { Line.tended = Line.pinged = 0; B.last = performance.now() - Line.patience + 3000; } } // still there? Three seconds to say so
+  if (Line.state === 'off' || Line.state === 'cannot') return; const now = performance.now(), B = Line.boss; Line.tended = now; for (const P of Line.offices) { P.tries = 0; if (!P.ws) openOffice(P); else if (P.up && slept > 3000) { P.asked = now - 4400; try { P.ws.send(new Uint8Array([192, 0])); } catch (e) { /* about to say so */ } } else if (!P.up && now - P.born > 3000) openOffice(P); } // still there? Two and a half seconds to say so
+  if (Line.host) { for (const L of Line.links.values()) L.last = now; for (const P of Line.offices) if (P.up) hail(P); } else if (B && !B.up) ringUp(); else if (B) { B.last = now - (slept > 3000 ? Line.patience - 4000 : 0); for (const s of B.ways.values()) s.next = 0; }
 }
-function dropPhone() { const P = Line.peer; if (Line.state === 'off' || !P || P.destroyed) return; if (!Line.host) post({ m: 'bye' }); try { P.destroy(); } catch (e) { /* already gone */ } } // the page is being closed or reloaded: the others hear it at once
-function closeLine() { Line.no++; clearTimeout(Line.timer); const P = Line.peer; Line.peer = Line.boss = null; Line.links.clear(); Line.state = 'off'; if (P) try { P.destroy(); } catch (e) { /* already gone */ } }
+function dropPhone() { // the page is being closed or reloaded: the others hear it at once
+  if (Line.state === 'off') return; for (const P of Line.offices) { if (P.up && Line.farewell) try { P.ws.send(parcel(48, sized(placeOf(Line.host ? 'a' : 'h')), Line.farewell)); } catch (e) { /* already gone */ } shutOffice(P, true); clearTimeout(P.timer); } for (const L of everyLink()) cutMeet(L); // rude: the office then puts up the will as well, in case the last letter gets lost
+}
+function closeLine() { Line.no++; for (const L of everyLink()) cutMeet(L); for (const P of Line.offices) { clearTimeout(P.timer); shutOffice(P); } Line.boss = null; Line.links.clear(); Line.sids.clear(); Line.offices = []; Line.state = 'off'; }
+addEventListener('online', () => wakeLine(9999));
 
 /* ---------- Motorsport on the screen: style choice, dashboard, pedals with pressure, rewind, cameras ---------- */
 const sporty = () => D.style === 'sport';
@@ -5146,7 +5237,7 @@ const Room = { ...EMPTY, run: 0, now: 0, late: new Set(), bank: new Map(), was: 
 const tidyName = (s, n = 14) => String(s ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, '').replace(/\s+/g, ' ').trim().slice(0, n).trim(), whole = (v, lo, hi, or) => Number.isInteger(v) && v >= lo && v <= hi ? v : or, netNow = () => Room.now - 8; // cars are drawn one step behind the clock
 const visiting = () => Room.on && !Room.host, luckyNow = () => visiting() && Room.lucky || D.lucky, seatOf = id => Room.seats.find(p => p.id === id), mySeat = () => seatOf(Room.me), hostName = () => (seatOf(0) || {}).name || 'Your friend'; // visiting: the track in play belongs to somebody else
 const myKey = () => { if (!D.key) { D.key = newCode() + newCode(); keep(); } return D.key; };
-const roomLink = () => { const q = new URLSearchParams(location.search).get('exchange'); return (atHome() ? location.origin + location.pathname : SITE) + '?' + (q ? 'exchange=' + q + '&' : '') + 'race=' + Line.code; }, linkCode = () => atHome() ? cleanCode(new URLSearchParams(location.search).get('race')) : '';
+const roomLink = () => (atHome() ? location.origin + location.pathname : SITE) + '?' + (TRYOUT.x ? `exchange=${TRYOUT.x}&` : '') + (TRYOUT.way ? `way=${TRYOUT.way}&` : '') + 'race=' + Line.code, linkCode = () => atHome() ? cleanCode(new URLSearchParams(location.search).get('race')) : '';
 const roomDef = () => { const own = Room.t === MINE && myTrack(); return own ? { ...mineDef({ ...own, things: [] }), place: own.base === 'homework' ? 'desk' : own.base } : tableDef(Room.t); }, measure = d => Math.round((d.long0 ?? (d.long0 = buildTrack(d, 1).L)) * 10);
 
 /* ----- opening, joining, leaving ----- */
@@ -5154,16 +5245,16 @@ function playTogether() { if (busy) return; if (atHome()) hostRoom(); else openA
 function freshRoom(o) { const was = Room.on ? Room.was : D.style; hushEngines(); dropRewind(); document.body.classList.remove('net', 'still', 'film', 'fly', 'tips'); Room.run++; Object.assign(Room, EMPTY, { seats: [], was }, o); Room.late.clear(); Room.bank = new Map(); cup = null; }
 function hostRoom(old) { // old: this very room, after the page was reloaded
   freshRoom({ on: true, host: true, me: 0, asked: true, t: old ? old.t : isCup(D.table) ? CUPS[D.table].list[0] : D.table, sp: old ? !!old.sp : sporty(), vs: old ? old.vs : vsNow(), n: old ? old.n : 0 }); if (!HEATS.includes(Room.vs)) Room.vs = 'spicy';
-  if (old && Array.isArray(old.bank)) Room.bank = new Map(old.bank); Room.seats = [{ id: 0, key: myKey(), name: D.nick, car: D.car, pts: Room.bank.get(myKey()) || 0, here: true }]; setStyle(Room.sp ? 'sport' : 'kart', true); openLine(true, old ? old.code : newCode(), old && old.token); keepRoom(); enterRoom(); roomTune();
+  if (old && Array.isArray(old.bank)) Room.bank = new Map(old.bank); Room.seats = [{ id: 0, key: myKey(), name: D.nick, car: D.car, pts: Room.bank.get(myKey()) || 0, here: true }]; setStyle(Room.sp ? 'sport' : 'kart', true); openLine(true, old ? old.code : newCode()); keepRoom(); enterRoom(); roomTune();
 }
-function joinRoom(code) { const own = oldRoom(code); if (own) return hostRoom(own); freshRoom({ on: true, asked: !!D.nick }); openLine(false, code); enterRoom(); playTune('breakfast', 'menu'); } // the host tapped the link in his own message: the race carries on in this tab
+function joinRoom(code) { const own = oldRoom(code); if (own) { hostRoom(own); Room.note = 'That was your own link: it opens your room again. Your friend has to tap it on their own phone.'; return paintRoom(); } freshRoom({ on: true, asked: !!D.nick }); openLine(false, code); enterRoom(); playTune('breakfast', 'menu'); } // the host tapped the link in his own message: the race carries on in this tab
 function enterRoom() { screen = 'room'; paused = false; race = null; demo = false; hushEngines(); dropRewind(); document.body.classList.remove('net', 'still', 'film', 'fly', 'tips'); $('nick').value = D.nick || ''; dressScreen(); show('room'); paintRoom(); awake(true); }
 function leaveRoom(stay) {
   if (!Room.on) return; post({ m: Room.host ? 'end' : 'bye' }); const no = Line.no; setTimeout(() => { if (Line.no === no) closeLine(); }, 300); Line.state = 'off'; Room.on = false; Room.run++; Room.m = null; document.body.classList.remove('net');
   try { sessionStorage.removeItem('kitchen-room'); if (Room.host) localStorage.removeItem('kitchen-room'); } catch (e) { /* fine */ } awake(false); unlink(); if (Room.was && D.style !== Room.was) setStyle(Room.was, true); if (!stay) goGarage();
 }
 const unlink = () => { if (!/[?&]race=/.test(location.search)) return; const q = new URLSearchParams(location.search); q.delete('race'); const s = q.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s.replace(/%3A/g, ':') : '')); }; // a reload should not come back here
-function keepRoom() { if (!Room.host) return; for (const p of Room.seats) if (p.pts) Room.bank.set(p.key, p.pts); try { const o = JSON.stringify({ code: Line.code, token: Line.token, tab: TAB, at: Date.now(), t: Room.t, sp: Room.sp, vs: Room.vs, n: Room.n, bank: [...Room.bank].slice(-20) }); sessionStorage.setItem('kitchen-room', o); localStorage.setItem('kitchen-room', o); } catch (e) { /* fine */ } }
+function keepRoom() { if (!Room.host) return; for (const p of Room.seats) if (p.pts) Room.bank.set(p.key, p.pts); try { const o = JSON.stringify({ code: Line.code, tab: TAB, at: Date.now(), t: Room.t, sp: Room.sp, vs: Room.vs, n: Room.n, bank: [...Room.bank].slice(-20) }); sessionStorage.setItem('kitchen-room', o); localStorage.setItem('kitchen-room', o); } catch (e) { /* fine */ } }
 const TAB = newCode(), otherTab = e => { if (e.key !== 'kitchen-room' || !e.newValue || !Room.on || !Room.host) return; try { const o = JSON.parse(e.newValue); if (o.code !== Line.code || o.tab === TAB) return; sessionStorage.removeItem('kitchen-room'); Room.host = false; Room.asked = true; shut('moved'); if (race && race.net) { paused = false; Room.cut = true; race = null; enterRoom(); } } catch (q) { /* fine */ } }; // opened once more in another tab: this one steps aside
 function oldRoom(code) { try { const o = JSON.parse((code ? localStorage : sessionStorage).getItem('kitchen-room') || 'null'); if (code && (!o || o.code !== code)) return null; return o && cleanCode(o.code) && Date.now() - o.at < 3 * 36e5 && MENU.includes(o.t) && !isCup(o.t) && (o.t !== MINE || D.mine.length) ? o : null; } catch (e) { return null; } }
 let lampOn = null, hidAt = 0; async function awake(on) { try { if (on && !lampOn && navigator.wakeLock) { lampOn = await navigator.wakeLock.request('screen'); lampOn.addEventListener('release', () => { lampOn = null; }); } if (!on && lampOn) { lampOn.release(); lampOn = null; } } catch (e) { /* the screen may go dark: no harm done */ } }
@@ -5176,7 +5267,7 @@ function roomNews() { // what everybody is told
 }
 function tellRoom() { if (!Room.host) return; const m = roomNews(); for (const id of Line.links.keys()) post({ ...m, you: seatOf(id) ? id : -1 }, id); keepRoom(); if (screen === 'room') paintRoom(); }
 function hostHears(from, m) {
-  if (m.m === 'look' || m.m === 'hi') { if (m.v !== PHONE.v) return post({ m: 'no', why: 'version' }, from); if (m.m === 'look') return post({ ...roomNews(), you: -1 }, from); return sitDown(from, m); }
+  if (m.m === 'look' || m.m === 'hi') { if (m.v !== PHONE.v) { post({ m: 'no', why: 'version' }, from); if (m.again && Room.state === 'lobby' && !Room.seats.some(p => p.id && p.here)) freshen(); return; } if (m.m === 'look') { post({ ...roomNews(), you: -1 }, from); if (screen === 'room') { sfx('ding'); paintRoom(); } return; } return sitDown(from, m); }
   const p = seatOf(from); if (!p) return; if (m.m === 'me') { p.name = tidyName(m.name) || p.name; const k = whole(m.car, 0, 6, p.car); if (freeCar(k, from) === k) p.car = k; return tellRoom(); }
   if (m.m === 'bye') { const L = Line.links.get(from); if (L) cutOff(L); Line.went(from); Room.seats = Room.seats.filter(s => s !== p); return tellRoom(); }
   if (!Room.m || m.n !== Room.m.n) return; if (m.m === 'ready') return void Room.late.delete(from); if (!W || !W.net || !race) return; const own = k => { const c = W.cars.find(q => q.k === k); return c && c.seat === from && c.net ? c : null; };
@@ -5186,7 +5277,7 @@ function hostHears(from, m) {
 }
 function sitDown(from, m) { // a friend comes in, or comes back
   const key = String(m.key || '').slice(0, 24), name = tidyName(m.name) || 'Friend'; let q = key && Room.seats.find(s => s.id && s.key === key);
-  if (q && q.id !== from) { const L = Line.links.get(q.id); if (L) cutOff(L); rivalsFor(q.id, ''); Room.late.delete(q.id); q.id = from; q.here = true; }
+  if (q && q.id !== from) { const L = Line.links.get(q.id); if (L) { post({ m: 'no', why: 'moved' }, q.id); setTimeout(() => cutOff(L), 900); } rivalsFor(q.id, ''); Room.late.delete(q.id); q.id = from; q.here = true; }
   if (!q) { if (Room.seats.length >= PHONE.seats) Room.seats = Room.seats.filter(s => s.here); if (Room.seats.length >= PHONE.seats) return post({ m: 'no', why: 'full' }, from); q = { id: from, key, name, car: 0, pts: Room.bank.get(key) || 0, here: true }; Room.seats.push(q); wakeAudio(); if (screen === 'room') sfx('ding'); }
   q.name = name; q.car = freeCar(whole(m.car, 0, 6, 0), from); tellRoom();
 }
@@ -5194,7 +5285,7 @@ function rivalsFor(id, why) { // whatever this friend was driving is taken over 
   if (!Room.m || !W || !W.net || !race || Room.over) return; for (const c of W.cars) if (c.seat === id && c.net) { if (c.who && screen === 'race') feed(`${c.who} ${why || 'has left'}. A rival takes over`, 1); c.who = ''; c.seat = -1; adopt(W, c); post({ m: 'left', n: Room.m.n, k: c.k }); } if (screen === 'results') paintNet();
 }
 Line.went = id => { // a phone is gone
-  if (!Room.on) return; if (!Room.host) return hostGone(); Room.late.delete(id); const p = seatOf(id); if (!p) return; p.here = false; rivalsFor(id); const key = p.key; setTimeout(() => { if (!Room.on || !Room.host || Room.state === 'race' || !Room.seats.some(s => s.key === key && !s.here)) return; Room.seats = Room.seats.filter(s => s.key !== key || s.here); tellRoom(); }, 40000); tellRoom();
+  if (!Room.on) return; if (!Room.host) return hostGone(); Room.late.delete(id); const p = seatOf(id); if (!p) { if (screen === 'room') paintRoom(); return; } p.here = false; rivalsFor(id); const key = p.key; setTimeout(() => { if (!Room.on || !Room.host || Room.state === 'race' || !Room.seats.some(s => s.key === key && !s.here)) return; Room.seats = Room.seats.filter(s => s.key !== key || s.here); tellRoom(); }, 40000); tellRoom();
 };
 function hostGone() { // the rest of this race is between this phone and its own rivals
   if (W && W.net && race && race.net && !busy && !Room.over && !Room.cut) { Room.cut = true; Room.off = Line.off; for (const c of W.cars) if (c !== W.me) { c.who = ''; adopt(W, c); } if (screen === 'race') { if (W.state === 'intro') { Room.going = true; Room.at = Room.now + 3800; } feed('The line went quiet. Rivals take over', 1); } else if (screen === 'results') { closeBooks(); paintNet(); } }
@@ -5210,9 +5301,9 @@ function roomIs(m) {
 }
 function guestHears(m) {
   if (m.m === 'room') {
-    if (m.v !== PHONE.v) return shut('version'); if (!roomIs(m)) return; if (Room.state === 'lobby' && race && race.net && screen === 'race' && !Room.cut && !Room.over) { Room.note = `${hostName()} stopped the race.`; enterRoom(); } else if (screen === 'room') paintRoom(); else if (screen === 'results' && race && race.net) paintNet(); return;
+    if (m.v !== PHONE.v) return oldCopy(); if (!roomIs(m)) return; if (Room.state === 'lobby' && race && race.net && screen === 'race' && !Room.cut && !Room.over) { Room.note = `${hostName()} stopped the race.`; enterRoom(); } else if (screen === 'room') paintRoom(); else if (screen === 'results' && race && race.net) paintNet(); return;
   }
-  if (m.m === 'no') return shut(['full', 'version'].includes(m.why) ? m.why : 'closed'); if (m.m === 'end') { hostGone(); return shut('end'); }
+  if (m.m === 'no') return m.why === 'version' ? oldCopy() : shut(['full', 'moved'].includes(m.why) ? m.why : 'closed'); if (m.m === 'end') { hostGone(); return shut('end'); }
   if (m.m === 'race') {
     if (!m.room || m.room.v !== PHONE.v || !roomIs({ ...m.room, you: Room.me })) return; const { order, who } = m, good = Array.isArray(order) && Array.isArray(who) && order.length === who.length && order.length < 7 && order.every(k => whole(k, 0, 6, -1) >= 0) && new Set(order).size === order.length && who.every(q => whole(q, -1, 1e6, -9) > -9) && who.includes(Room.me); if (!good) return;
     if (Math.abs(measure(roomDef()) - m.len) > 5) { Room.why = 'differs'; post({ m: 'bye' }); if (screen !== 'room') enterRoom(); else paintRoom(); return; }
@@ -5222,10 +5313,13 @@ function guestHears(m) {
   if (m.m === 's' && Array.isArray(m.c) && okNum(m.t, 1e13)) for (const a of m.c.slice(0, 6)) if (Array.isArray(a) && far(a[0])) readReport(W, a, m.t); if (m.m === 'e' && Array.isArray(m.e) && far(m.e[1])) hearTell(W, m.e);
   if (m.m === 'done') { const c = far(m.k); if (c && okNum(m.t, 9999) && m.t > 0) homeAt(c, m.t, m.b); } if (m.m === 'left') { const c = far(m.k); if (c) { if (c.who && screen === 'race') feed(`${c.who} has left. A rival takes over`, 1); c.who = ''; if (screen === 'results') paintNet(); } }
 }
+const freshAt = () => { try { return Date.now() - (+sessionStorage.getItem('kitchen-fresh') || 0) < 6e5; } catch (e) { return true; } };
+function freshen() { if (!atHome() || freshAt()) return false; try { sessionStorage.setItem('kitchen-fresh', String(Date.now())); } catch (e) { return false; } fetch(location.pathname, { cache: 'reload' }).catch(() => {}).then(() => location.reload()); return true; } // get the newest copy of the game, once
+function oldCopy() { if (freshen()) { Room.note = 'Getting the newest copy of the game…'; Line.heard = () => {}; $('roomSay').textContent = Room.note; } else shut('version'); }
 function shut(why) { Room.why = why; closeLine(); if (screen === 'room') paintRoom(); else if (screen === 'results') paintNet(); }
 Line.heard = (from, m) => { if (!Room.on) return; try { if (Room.host) hostHears(from, m); else guestHears(m); } catch (e) { console.warn('odd post', e); } };
-Line.change = s => { if (!Room.on) return; if (s === 'on' && !Room.host) knock(); if (s === 'taken' && Room.host) { openLine(true, newCode()); keepRoom(); } if (screen === 'room') paintRoom(); if (screen === 'results' && race && race.net) paintNet(); };
-const knock = () => post(Room.asked ? { m: 'hi', v: PHONE.v, key: myKey(), name: D.nick, car: D.car } : { m: 'look', v: PHONE.v }); // looking in is free; taking a seat needs a name
+Line.change = s => { if (!Room.on) return; if (s === 'on' && !Room.host) knock(); if (screen === 'room') paintRoom(); if (screen === 'results' && race && race.net) paintNet(); };
+const knock = () => post({ ...(Room.asked ? { m: 'hi', key: myKey(), name: D.nick, car: D.car } : { m: 'look' }), v: PHONE.v, again: freshAt() ? 1 : 0 }); // looking in is free; taking a seat needs a name
 
 /* ----- one race for everybody ----- */
 function startTogether() {
@@ -5307,19 +5401,26 @@ const SIDE = { // the cars from the side, 44 by 26
   marmalade: 'M2 18c0-4 2-6 5-7l8-5c1-1 3-1 5-1h4c3 0 4 1 6 3l2 2c6 0 9 2 9 5v4H3z|M15 10.500 19 7.500h4v3zM25 7.500c2 0 3 1 4.500 3H25z', plate: 'M3 19v-7h16V5c0-2 1-3 3-3h6c2 0 3 1 4 2l3 6c4 0 6 2 6 5v4z|M21.500 5H27l3.200 5h-8.700z', saucer: 'M2 15c0-3 9-5 20-5s20 2 20 5-9 5-20 5S2 18 2 15z|M13 10.500C13 5 17 2 22 2s9 3 9 8.500c-5 1.500-13 1.500-18 0z',
 };
 const sideView = k => { const c = CARS[k], [body, glass] = SIDE[c.id].split('|'); return `<svg viewBox="0 0 44 26" aria-hidden="true"><path d="${body}" fill="${c.col}" stroke="#1d2035" stroke-width="2" stroke-linejoin="round"/><path d="${glass}" fill="#d9ecff"/>${c.id === 'saucer' ? '' : [12, 33].map(x => `<circle cx="${x}" cy="20" r="4.400" fill="#1d2035"/><circle cx="${x}" cy="20" r="1.700" fill="#fffdf6"/>`).join('')}</svg>`; };
-const LINES = { off: '', busy: 'The service that introduces phones to each other isn’t answering. Still trying…', calling: 'Connecting…', offline: 'No internet right now. Trying again…', waiting: 'Your friend’s phone isn’t answering yet. Leave this open: it carries on by itself once they are back in the game.', lost: 'The line dropped. Calling again…', cannot: 'This browser can’t reach other phones. Try Safari or Chrome.', taken: 'Connecting…' };
+const LINES = { off: '', busy: 'No connection for racing right now. Still trying…', calling: 'Connecting…', offline: 'No internet right now. Trying again…', waiting: 'Your friend’s phone isn’t answering yet. Ask them to open the game again and keep it on the screen.', lost: 'The line dropped. Calling again…', cannot: 'This browser can’t reach other phones. Try Safari or Chrome.' };
 const WHYS = { full: 'This race is full. Six is the most.', version: 'One of you has an older copy of the game. Reload this page on both phones.', closed: 'This race is closed.', end: 'Your friend has closed this race.', moved: 'This race carries on in your other tab.', differs: 'This track comes out differently on your phone. Ask for another one, then open the link again.' };
+function aloneSay() { // the host, with nobody in yet
+  if (Room.note) return Room.note; if (Line.state !== 'on') return LINES[Line.state]; if (Line.links.size) return 'A friend has opened your link and is typing a name…'; return Line.rings ? 'A friend was here and has left again. Keep this open.' : 'Send the link, then come back here. Your friend shows up by itself.';
+}
+function paintSteps() { // a friend who isn't through yet sees how far the call has got
+  const T = $('steps'), on = Room.on && !Room.host && !Room.seats.length && !Room.why && Line.state !== 'cannot'; if (T.hidden !== !on) T.hidden = !on; if (!on) return; const up = Line.offices.filter(P => P.up).length, all = Line.offices.length;
+  const rows = [[1, 'You opened the link'], up ? [1, 'Your phone is connected'] : [0, 'Connecting your phone'], [0, 'Waiting for your friend’s phone']], html = rows.map(([ok, t]) => `<li class="${ok ? 'ok' : ''}">${t}</li>`).join('') + `<li class="fine">Room ${cleanCode(Line.code).slice(0, 3).toUpperCase()}, relay ${up} of ${all || PHONE.offices.length}, call ${Line.rings}</li>`; if (T.was !== html) T.innerHTML = T.was = html;
+}
 function paintRoom() {
-  if (!Room.on || $('room').hidden) return; const host = Room.host, me = mySeat(), L = Line.state === 'calling' && Line.tries > 3 ? 'busy' : Line.state, inIt = host || !!me && Line.state === 'on', all = Room.seats, others = all.filter(p => p.id !== Room.me && p.here).length, know = all.length > 0 && Room.t >= 0 && !Room.why, R = $('room').classList; R.toggle('guest', !host); R.toggle('out', !inIt); R.toggle('blank', !know);
+  if (!Room.on || $('room').hidden) return; const host = Room.host, me = mySeat(), L = Line.state, inIt = host || !!me && Line.state === 'on', all = Room.seats, others = all.filter(p => p.id !== Room.me && p.here).length, know = all.length > 0 && Room.t >= 0 && !Room.why, R = $('room').classList; R.toggle('guest', !host); R.toggle('out', !inIt); R.toggle('blank', !know);
   const title = host || !know ? 'Race with friends' : hostName() + (/s$/i.test(hostName()) ? '’ race' : '’s race'), h = $('roomTitle'); if (h.textContent !== title) h.textContent = title; fitText(h);
   const S = $('seats'); S.innerHTML = ''; if (know) for (let i = 0; i < PHONE.seats; i++) { const p = all[i], own = p && p.id === Room.me && inIt, li = document.createElement(own ? 'button' : 'div'); li.className = 'seat' + (p ? p.here ? '' : ' away' : ' free'); if (!p) li.innerHTML = `<span><b>Free place</b><small>${Room.vs === 'none' ? 'Stays empty' : 'A rival drives'}</small></span>`; else {
     li.innerHTML = sideView(p.car) + '<span><b></b><small></small></span>'; li.querySelector('b').textContent = p.name || (own ? 'You' : 'Your friend'); li.querySelector('small').textContent = !p.here ? 'Away' : p.pts ? `${p.pts} points` : CARS[p.car].name; if (own) { li.type = 'button'; li.id = 'mySeat'; li.setAttribute('aria-label', `Your car: ${CARS[p.car].name}. Tap for another`); li.insertAdjacentHTML('beforeend', '<u>Car</u>'); li.onclick = nextRide; } } S.append(li); }
-  $('nameRow').hidden = !host && (!!Room.why || inIt && !!D.nick); const say = Room.why ? WHYS[Room.why] : host ? L === 'on' || others ? others ? 'Everybody here? Then start.' : 'Send the link. Whoever taps it lands right here.' : LINES[L] : !Room.asked ? L === 'on' || L === 'calling' ? 'Type your name and join in.' : LINES[L] : L !== 'on' ? LINES[L] : Room.note || (Room.state === 'race' ? 'A race is on. You’re in the next one.' : me ? `${hostName()} starts the race.` : 'Taking a seat…'); $('roomSay').textContent = say;
+  $('nameRow').hidden = !host && (!!Room.why || inIt && !!D.nick); const say = Room.why ? WHYS[Room.why] : host ? others ? 'Everybody here? Then start.' : aloneSay() : !Room.asked ? L === 'on' || L === 'calling' ? 'Type your name and join in.' : LINES[L] : L !== 'on' ? LINES[L] : Room.note || (Room.state === 'race' ? 'A race is on. You’re in the next one.' : me ? `${hostName()} starts the race.` : 'Taking a seat…'); $('roomSay').textContent = say;
   $('inviteRow').hidden = !host; if (host) { const d = Room.t >= 0 && roomDef(); $('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(`Race me ${d && d.real ? 'at ' + d.name : 'in Kitchen Table Grand Prix'}! Tap to join: ${roomLink()}`); R.toggle('nolink', L !== 'on' && !others); }
   if (know) { const def = roomDef(), key = [Room.t, def.key || def.id, def.name, def.place, Room.sp].join(); if (Room.drawn !== key) { Room.drawn = key; $('roomTrack').querySelector('.top').innerHTML = mapArt(def, 352, 248, { road: 17, step: 5, tall: def.real ? 1.15 : 1 }); $('roomIs').textContent = def.name; $('roomFacts').textContent = def.lucky ? facts(def) : lengthOf(def); } fitText($('roomIs')); $('roomTrack').disabled = !host; $('roomHow').textContent = `${Room.sp ? 'Motorsport' : 'Kart'}, ${{ none: 'no rivals', mild: 'mild rivals', spicy: 'spicy rivals', hot: 'extra hot rivals', fire: 'inferno rivals' }[Room.vs]}`; }
   { const H = $('howTo'), sp = Room.sp, newish = !host && know && (sp ? D.sported < 2 : D.learnt < 1); H.hidden = !newish; if (newish) { H.innerHTML = '<b>How to drive</b>'; for (const t of coarse ? ['Slide your thumb on the wheel to steer.', 'Hold Gas to go.', sp ? 'Red sign: brake. Green sign: turn in.' : 'Drive through a capsule, then press the round button.'] : ['Arrow keys to drive.', sp ? 'Red sign: brake. Green sign: turn in.' : 'E uses what you picked up, Shift is a boost.']) { const q = document.createElement('span'); q.textContent = t; H.append(q); } } }
   if (host) { for (const b of $('roomStyle').children) b.setAttribute('aria-pressed', (b.dataset.s === 'sport') === Room.sp); for (const b of $('roomVs').children) b.setAttribute('aria-pressed', b.dataset.v === Room.vs); }
-  const go = $('roomGo'); go.hidden = inIt && !host || !host && Room.asked && !Room.why && (L === 'on' || L === 'calling'); go.textContent = host ? others ? 'Start the race' : 'Start without friends' : !Room.asked && !Room.why ? 'Join the race' : 'Play alone'; go.classList.toggle('plain', host ? !others : Room.asked || !!Room.why); $('waBtn').classList.toggle('plain', others > 0);
+  paintSteps(); const go = $('roomGo'); go.hidden = inIt && !host || !host && Room.asked && !Room.why && (L === 'on' || L === 'calling'); go.textContent = host ? others ? 'Start the race' : 'Start without friends' : !Room.asked && !Room.why ? 'Join the race' : 'Play alone'; go.classList.toggle('plain', host ? !others : Room.asked || !!Room.why); $('waBtn').classList.toggle('plain', others > 0);
 }
 function nextRide() { const me = mySeat(); if (!me) return; sfx('tap'); const n = garageSize(); for (let d = 1; d < n; d++) { const k = (me.car + d) % n; if (!Room.seats.some(p => p !== me && p.here && p.car === k)) { me.car = k; break; } } D.car = me.car; keep(); if (Room.host) tellRoom(); else { post({ m: 'me', name: D.nick, car: me.car }); paintRoom(); } }
 function nameIs(v) { const n = tidyName(v), me = mySeat(); if (n === D.nick) return; D.nick = n; keep(); if (me) me.name = n; if (Room.host) tellRoom(); else if (me) post({ m: 'me', name: n, car: me.car }); }
@@ -5334,7 +5435,11 @@ function wireRoom() {
   $('roomBack').onclick = () => { sfx('tap'); if (sure()) leaveRoom(); else $('roomSay').textContent = 'This closes the race for everybody. Tap the arrow again to leave.'; }; $('waBtn').onclick = e => { wakeAudio(); sfx('tap'); if (nameless()) e.preventDefault(); else if (Line.state !== 'on') { e.preventDefault(); $('roomSay').textContent = LINES[Line.state]; } };
   $('copyBtn').onclick = async () => { wakeAudio(); sfx('tap'); if (nameless()) return; if (Line.state !== 'on') { $('roomSay').textContent = LINES[Line.state]; return; } const url = roomLink(), b = $('copyBtn'); try { if (navigator.share && coarse) await navigator.share({ title: 'Kitchen Table Grand Prix', text: 'Race me! Tap to join:', url }); else { await navigator.clipboard.writeText(url); b.textContent = 'Link copied'; setTimeout(() => { b.textContent = 'Other ways'; }, 1800); } } catch (e) { if (e.name !== 'AbortError') $('roomSay').textContent = url; } };
   $('roomTrack').onclick = () => { if (Room.host) { sfx('tap'); openBook(); } }; for (const b of $('roomStyle').children) b.onclick = () => { sfx('tap'); Room.sp = b.dataset.s === 'sport'; Room.was = b.dataset.s; setStyle(b.dataset.s, true); tellRoom(); }; for (const b of $('roomVs').children) b.onclick = () => { sfx('tap'); Room.vs = b.dataset.v; tellRoom(); };
-  $('roomGo').onclick = () => { wakeAudio(); sfx('tap'); if (Room.host) startTogether(); else if (!Room.asked && !Room.why) askIn(); else leaveRoom(); }; for (const id of ['friends', 'friends2', 'titleFriends']) $(id).onclick = () => { wakeAudio(); sfx('tap'); playTogether(); }; $('awayNo').onclick = () => { sfx('tap'); $('awayBox').hidden = true; }; setInterval(tendLine, 125); addEventListener('pagehide', dropPhone); addEventListener('storage', otherTab); addEventListener('pageshow', e => { if (e.persisted && Room.on) wakeLine(9999); });
+  $('roomGo').onclick = () => { wakeAudio(); sfx('tap'); if (Room.host) startTogether(); else if (!Room.asked && !Room.why) askIn(); else leaveRoom(); }; for (const id of ['friends', 'friends2', 'titleFriends']) $(id).onclick = () => { wakeAudio(); sfx('tap'); playTogether(); }; $('awayNo').onclick = () => { sfx('tap'); $('awayBox').hidden = true; }; $('awayCopy').onclick = () => copyText($('awayGo').href, $('awayCopy'), 'Copied. Paste it in Chrome'); setInterval(() => { if (screen === 'room' && !document.hidden) paintSteps(); }, 1000); setInterval(tendLine, 125); addEventListener('pagehide', dropPhone); addEventListener('storage', otherTab); addEventListener('pageshow', e => { if (e.persisted && Room.on) wakeLine(9999); });
+}
+
+async function copyText(text, b, done) { // some frames do not lend out the clipboard: then the old way
+  sfx('tap'); let ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;top:0;opacity:0;user-select:text;-webkit-user-select:text'; document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch (q) { /* not even that */ } t.remove(); } b.textContent = ok ? done : 'Couldn’t copy it';
 }
 
 /* ----- from inside Claude to the website, with everything in a bag ----- */
@@ -5347,7 +5452,8 @@ function tidyBag(o) { // only things this game knows, in the shape it keeps them
   r.best = few(o.best, num(3, 9999)); for (const k of ['visited', 'spoons', 'known']) r[k] = few(o[k], v => v === true || num(0, 99)(v), Number); const luck = t => t && num(1, 1e10)(t.seed), lucky = t => ({ seed: Math.floor(t.seed), w: wishes(t.w) }); if (luck(o.lucky)) r.lucky = lucky(o.lucky); r.kept = list(o.kept, luck, 24, lucky);
   r.mine = list(o.mine, t => okTrack(t) && /^\w{1,12}$/.test(t.id), 6, t => ({ id: t.id, name: tidyName(t.name, 18) || 'Own track', base: t.base, flip: t.flip ? 1 : 0, path: t.path, things: t.things })); return r;
 }
-async function openAway() { $('awayBox').hidden = false; const a = $('awayGo'); a.href = SITE; try { const s = await packBag(); if (s.length < 30000) a.href = SITE + '#bag=' + s; } catch (e) { /* then without the bag */ } }
+const AWAY_FOR = { friends: ['Race with friends', 'Phones can only find each other from the game’s own website. It’s the same game, and your best laps and tracks come along.'], full: ['Full screen', 'The bar at the top belongs to the Claude app, and the game can’t hide it. On its own website the game fills the whole screen. Your best laps and tracks come along.'], apple: ['Full screen', 'Tap the Share button of your browser, then “Add to Home Screen”. Opened from there, the game fills the whole screen.'] };
+async function openAway(why = 'friends') { $('awayName').textContent = AWAY_FOR[why][0]; $('awaySay').textContent = AWAY_FOR[why][1]; $('awayCopy').textContent = 'Copy the address'; $('awayGo').hidden = $('awayCopy').hidden = why === 'apple'; $('awayNo').textContent = why === 'apple' ? 'Got it' : 'Not now'; $('awayBox').hidden = false; const a = $('awayGo'); a.href = SITE; try { const s = await packBag(); if (s.length < 30000) a.href = SITE + '#bag=' + s; } catch (e) { /* then without the bag */ } }
 async function bagCame() { // on the website, the first time: put what came along with what is here already
   const s = atHome() && (location.hash.match(/^#bag=([\w-]+)$/) || [])[1]; if (!s) return false; try {
     const o = tidyBag(await openBag(s)), kept = JSON.parse(localStorage.getItem(KEY) || 'null'), N = kept || {}; const both = (a, b, f) => { const r = { ...(b || {}) }; for (const k in a || {}) r[k] = k in r ? f(a[k], r[k]) : a[k]; return r; }; if (!kept) Object.assign(N, o);
@@ -5404,7 +5510,7 @@ function startDemo() {
   const t = G.table, sp = t.sport; demo = true; W = makeWorld(sp ? t.raceT : t.T, sp ? t.raceSet : t.set, { order: [1, 5, 0, 3, 4, 2], player: 0, laps: 999, demo: 1, seed: 3, rivals: 'spicy', zip: sp ? 1.04 : 1.12, sport: sp }); W.state = 'race'; setupCars(W);
   for (let i = 0; i < 120 * 12.4; i++) { stepWorld(W, 1 / 120); W.ev.length = 0; } G.table.fx.skid.clear(); V.shot = 0; V.shotT = 0; V.cut = true;
 }
-async function goTitle() { if (D.brought) { delete D.brought; keep(); $('titleSay').hidden = false; } else $('titleSay').hidden = true; screen = 'title'; paused = false; race = null; cup = null; dropRewind(); hushEngines(); show('title'); $('titleNav').hidden = false; dressScreen(); if (!G.table || G.table.idx !== 0) await useTable(0); startDemo(); busy = false; await uncover(); }
+async function goTitle() { if (D.brought) { delete D.brought; keep(); $('titleSay').hidden = false; } else $('titleSay').hidden = true; screen = 'title'; paused = false; race = null; cup = null; dropRewind(); hushEngines(); show('title'); $('titleNav').hidden = false; bigButton(); dressScreen(); if (!G.table || G.table.idx !== 0) await useTable(0); startDemo(); busy = false; await uncover(); }
 
 /* ----- garage: the chosen car turns on a jam-jar lid ----- */
 async function goGarage() {
@@ -5487,6 +5593,13 @@ const Full = {
   leave() { Full.at = 0; const f = document.exitFullscreen || document.webkitExitFullscreen; if (Full.on() && f) try { const p = f.call(document); if (p && p.catch) p.catch(() => {}); } catch (q) { /* it stays */ } },
   moved() { if (!Full.on() && Full.at && Date.now() - Full.at < 5000 && !document.hidden) { D.full = false; keep(); applyOpts(); } if (!Full.on()) Full.at = 0; for (const t of [0, 120, 350, 800]) setTimeout(refit, t); } // left again straight away: this player does not want it
 };
+/* ----- no bars at all: inside Claude the way to the website, on the website a place on the Home screen ----- */
+let askInstall = null; const asApp = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone === true, iPhone = /iPhone|iPod/.test(navigator.userAgent);
+function bigButton() { const b = $('titleBig'), how = !coarse || asApp ? '' : !atHome() ? Full.can ? '' : 'away' : askInstall ? 'install' : iPhone ? 'apple' : ''; b.hidden = !how; b.how = how; b.lastChild.textContent = how === 'install' ? 'Put on Home screen' : 'Full screen'; }
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); askInstall = e; bigButton(); }); addEventListener('appinstalled', () => { askInstall = null; bigButton(); });
+$('titleBig').onclick = async () => { wakeAudio(); sfx('tap'); const how = $('titleBig').how; if (how !== 'install') return openAway(how === 'away' ? 'full' : 'apple'); const q = askInstall; askInstall = null; try { q.prompt(); await q.userChoice; } catch (e) { /* not now, then */ } bigButton(); };
+if (atHome() && location.protocol === 'https:' && navigator.serviceWorker) navigator.serviceWorker.register('sw.js').catch(() => {}); // keeps a copy on the phone, for places without internet
+
 addEventListener('click', e => { const q = e.target.closest ? e.target : e.target.parentNode; if (q.closest('a')) Full.at = 0; else if (D.full && q.closest('#play,#playSport,#start,#next,#again,#resume,#restart,#luckyGo,#raceMine,#roomGo' + (atHome() ? ',#titleFriends,#friends,#friends2' : ''))) Full.enter(); }, true);
 for (const k of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(k, Full.moved);
 
