@@ -8,4 +8,4 @@ async function page(e) { // the game itself: from the internet, or after five se
   try { return await Promise.race([net, slow]); } catch (x) { return (await caches.match('./')) || Response.error(); }
 }
 async function thing(e) { const had = await caches.match(e.request); if (had) return had; const r = await fetch(e.request); e.waitUntil(kept(e.request, r.clone())); return r; }
-self.addEventListener('fetch', e => { const q = e.request; if (q.method !== 'GET') return; if (q.mode === 'navigate') e.respondWith(page(e)); else if (FAR.test(q.url)) e.respondWith(thing(e)); });
+self.addEventListener('fetch', e => { const q = e.request; if (q.method !== 'GET') return; if (q.mode === 'navigate') e.respondWith(page(e)); else if (q.url === new URL('./', location).href) e.respondWith(fetch(q).then(r => { e.waitUntil(kept('./', r.clone())); return r; })); /* the game fetches its newest copy itself */ else if (FAR.test(q.url)) e.respondWith(thing(e)); });

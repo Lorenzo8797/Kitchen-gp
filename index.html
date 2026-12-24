@@ -4795,7 +4795,7 @@ const Steer = (() => {
    link can read it. As soon as two phones also reach each other directly, they talk that way instead, because it is quicker.
    This file knows nothing about cars.   */
 const PHONE = {
-  v: '5e8db6a8', seats: 6, meet: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'],
+  v: 'eb20f8c6', seats: 6, meet: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'],
   offices: [['wss://broker.emqx.io:8084/mqtt'], ['wss://broker.hivemq.com:8884/mqtt'], ['wss://test.mosquitto.org:8081/mqtt'], ['wss://mqtt.eclipseprojects.io/mqtt'], ['wss://public.cloud.shiftr.io', 'public', 'public']],
 };
 const LETTERS = 'abcdefghjkmnpqrstuvwxyz23456789', CODE = 10, atHome = () => /^https?:$/.test(location.protocol) && !/claude|anthropic/.test(location.hostname) && !(window.claude && (window.claude.use || window.claude.hot)); // on the game's own website phones can reach each other; inside Claude they cannot
@@ -4824,7 +4824,7 @@ function openOffice(P) {
   ws.onopen = mine(() => { const [, user, pass] = P.at; ws.send(parcel(16, sized('MQTT'), [4, user ? 198 : 6, 0, 120], sized('kgp' + newCode(16)), sized(placeOf(Line.host ? 'a' : 'h')), sized(Line.will), ...(user ? [sized(user), sized(pass)] : []))); }); // the will is put up by the office itself when this phone drops out
   ws.onmessage = mine(e => readOffice(P, new Uint8Array(e.data))); ws.onclose = mine(() => lostOffice(P));
 }
-function shutOffice(P, rude) { const ws = P.ws, up = P.up && !rude; P.ws = P.rest = null; P.up = false; P.asked = 0; P.bag.clear(); if (ws) try { ws.onopen = ws.onmessage = ws.onclose = null; if (up) ws.send(new Uint8Array([224, 0])); ws.close(); } catch (e) { /* already gone */ } }
+function shutOffice(P) { const ws = P.ws, up = P.up; P.ws = P.rest = null; P.up = false; P.asked = 0; P.bag.clear(); if (ws) try { ws.onopen = ws.onmessage = ws.onclose = null; if (up) ws.send(new Uint8Array([224, 0])); ws.close(); } catch (e) { /* already gone */ } }
 function lostOffice(P) {
   const good = P.up && performance.now() - P.born > 4000, no = Line.no; shutOffice(P); for (const L of everyLink()) { L.ways.delete(P); if (L.way === P) L.way = null; } P.tries = good ? 0 : P.tries + 1;
   clearTimeout(P.timer); P.timer = setTimeout(() => { if (no === Line.no) openOffice(P); }, good ? 150 : Math.min(25000, 700 * 1.7 ** P.tries) * (.8 + Math.random() * .4));
@@ -4940,8 +4940,8 @@ function wakeLine(slept) { // back from another app
   if (Line.state === 'off' || Line.state === 'cannot') return; const now = performance.now(), B = Line.boss; Line.tended = now; for (const P of Line.offices) { P.tries = 0; if (!P.ws) openOffice(P); else if (P.up && slept > 3000) { P.asked = now - 4400; try { P.ws.send(new Uint8Array([192, 0])); } catch (e) { /* about to say so */ } } else if (!P.up && now - P.born > 3000) openOffice(P); } // still there? Two and a half seconds to say so
   if (Line.host) { for (const L of Line.links.values()) L.last = now; for (const P of Line.offices) if (P.up) hail(P); } else if (B && !B.up) ringUp(); else if (B) { B.last = now - (slept > 3000 ? Line.patience - 4000 : 0); for (const s of B.ways.values()) s.next = 0; }
 }
-function dropPhone() { // the page is being closed or reloaded: the others hear it at once
-  if (Line.state === 'off') return; for (const P of Line.offices) { if (P.up && Line.farewell) try { P.ws.send(parcel(48, sized(placeOf(Line.host ? 'a' : 'h')), Line.farewell)); } catch (e) { /* already gone */ } shutOffice(P, true); clearTimeout(P.timer); } for (const L of everyLink()) cutMeet(L); // rude: the office then puts up the will as well, in case the last letter gets lost
+function dropPhone() { // the page is being closed or reloaded: the others hear it at once. The browser itself hangs up a moment later, and then the offices put up the will as well
+  if (Line.state === 'off') return; for (const P of Line.offices) if (P.up && Line.farewell) try { P.ws.send(parcel(48, sized(placeOf(Line.host ? 'a' : 'h')), Line.farewell)); } catch (e) { /* already gone */ } for (const L of everyLink()) cutMeet(L);
 }
 function closeLine() { Line.no++; for (const L of everyLink()) cutMeet(L); for (const P of Line.offices) { clearTimeout(P.timer); shutOffice(P); } Line.boss = null; Line.links.clear(); Line.sids.clear(); Line.offices = []; Line.state = 'off'; }
 addEventListener('online', () => wakeLine(9999));
