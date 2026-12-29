@@ -1,7 +1,7 @@
 {
  "name": "Kitchen Table Grand Prix",
  "short_name": "Kitchen GP",
- "description": "Tiny toy cars, big rivalry. Tap to race: no account, nothing to install.",
+ "description": "Tiny toy cars, big rivalry. Tap to race, or install it as an app: no account, no store.",
  "id": "./",
  "lang": "en",
  "start_url": "./",
@@ -12,6 +12,92 @@
   "standalone"
  ],
  "orientation": "any",
+ "prefer_related_applications": false,
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://lorenzo8797.github.io/Kitchen-gp/site.webmanifest"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Career",
+   "url": "./?go=career",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Quick race",
+   "url": "./?go=race",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Race with friends",
+   "url": "./?with=friends",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "shot-tall1.jpg",
+   "sizes": "1080x2160",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Race past the breakfast table"
+  },
+  {
+   "src": "shot-tall2.jpg",
+   "sizes": "1080x2160",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Begin with a wreck and make it a racing car"
+  },
+  {
+   "src": "shot-tall3.jpg",
+   "sizes": "1080x2160",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Real circuits, real grip"
+  },
+  {
+   "src": "shot-wide1.jpg",
+   "sizes": "2160x1080",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "Through the middle of Rome"
+  },
+  {
+   "src": "shot-wide2.jpg",
+   "sizes": "2160x1080",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "Bends that ask for the brakes"
+  },
+  {
+   "src": "shot-wide3.jpg",
+   "sizes": "2160x1080",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "Buy parts and other cars"
+  }
+ ],
  "categories": [
   "games"
  ],
