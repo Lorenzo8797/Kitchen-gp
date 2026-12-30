@@ -2911,7 +2911,7 @@ function driveSport(W, c, dt) {
 
   // the body leans on its springs: forward under the brakes, back under power, outwards in a bend, and settles again
   const askew = wrapAng(T.yaw[c.i] - c.yaw), sn = Math.sin(c.yaw), cs = Math.cos(c.yaw), nose1 = c.ground ? T.land ? -Math.atan(c.gx * sn + c.gz * cs) : c.onRoad ? -Math.atan(T.slope[c.i] * Math.cos(askew)) : 0 : clamp(-c.vy * .014, -.32, .3), spring = (x, xv, to, w, z) => xv + (w * w * (to - x) - 2 * z * w * xv) * dt;
-  c.dv = spring(c.di || 0, c.dv || 0, c.ground ? clamp(-c.ax * .0019 * S.sway, -.05 * S.sway, .085 * S.sway) : 0, 13, .5); c.di = (c.di || 0) + c.dv * dt; c.rv = spring(c.ro || 0, c.rv || 0, c.ground ? clamp(c.ay * .0027 * S.sway, -.13 * S.sway, .13 * S.sway) : 0, 10.5 / Math.sqrt(S.sway), .46); c.ro = (c.ro || 0) + c.rv * dt;
+  c.dv = spring(c.di || 0, c.dv || 0, c.ground ? clamp(-c.ax * .0019 * S.sway, -.05 * S.sway, .085 * S.sway) : 0, 13, .5); c.di = (c.di || 0) + c.dv * dt; c.rv = spring(c.ro || 0, c.rv || 0, c.ground ? clamp(-c.ay * .0027 * S.sway, -.13 * S.sway, .13 * S.sway) : 0, 10.5 / Math.sqrt(S.sway), .46); c.ro = (c.ro || 0) + c.rv * dt;
   c.tip = damp(c.tip || 0, nose1, c.ground ? 13 : 5, dt); c.pitch = c.tip + c.di; c.bank = T.land ? damp(c.bank || 0, c.ground ? Math.atan(c.gx * cs - c.gz * sn) : 0, 13, dt) : 0; c.roll = c.ro + c.bank; c.v = Math.hypot(c.vx, c.vz);
   if (c.ground && c.onRoad && (T.land || T.y[c.i] < .05)) c.safe = c.i;
   if (!live) return;
@@ -3321,7 +3321,7 @@ function patchTone() {
 }
 
 function initGfx(canvas) {
-  patchTone();
+  patchTone(); for (const k of ['map_fragment', 'normal_fragment_maps', 'roughnessmap_fragment']) if (THREE.ShaderChunk[k]) THREE.ShaderChunk[k] = THREE.ShaderChunk[k].replace(/texture2D\( (map|normalMap|roughnessMap), (vMapUv|vNormalMapUv|vRoughnessMapUv) \)/g, 'texture2D( $1, $2, -.55 )'); // prints a little crisper than the book says
   const R = G.R = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, stencil: false, powerPreference: 'high-performance' });
   R.toneMapping = THREE.CustomToneMapping;
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.shadowMap.autoUpdate = false;
@@ -3681,44 +3681,41 @@ function bakeLight(meshes, gobo, T, L, res) {
   return out;
 }
 
-/* ----- lens: tilt-shift blur that makes the table look like a photographed miniature ----- */
+/* ----- the last step: from the drawn picture to the screen's own dots. Drawn with fewer dots where the phone needs it, and
+   then enlarged along the edges and sharpened, never just stretched ----- */
 const FULL_VS = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4( position.xy, 0., 1. ); }';
 function blit(mat, target) { const L = G.lens; L.quad.material = mat; G.R.setRenderTarget(target); G.R.render(L.scene, L.cam); }
 function initLens() {
-  const L = G.lens = { scene: new THREE.Scene(), cam: new THREE.Camera(), level: 0 };
+  const L = G.lens = { scene: new THREE.Scene(), cam: new THREE.Camera(), level: 0 }; G.R.setPixelRatio(1);
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 2, 0, 0, 2], 2));
   L.quad = new THREE.Mesh(g); L.quad.frustumCulled = false; L.scene.add(L.quad);
   const sm = (u, f) => new THREE.ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false, toneMapped: false, vertexShader: FULL_VS, fragmentShader: f, blending: THREE.NoBlending });
-  L.down = sm({ t: { value: null }, px: { value: new THREE.Vector2() } }, `uniform sampler2D t; uniform vec2 px; varying vec2 vUv; void main() { gl_FragColor = ( texture2D( t, vUv + px * vec2( -1., -1. ) ) + texture2D( t, vUv + px * vec2( 1., -1. ) ) + texture2D( t, vUv + px * vec2( -1., 1. ) ) + texture2D( t, vUv + px ) ) * .25; }`);
-  L.blur = sm({ t: { value: null }, d: { value: new THREE.Vector2() } }, `uniform sampler2D t; uniform vec2 d; varying vec2 vUv; void main() { gl_FragColor = texture2D( t, vUv ) * .204 + ( texture2D( t, vUv + d * 1.41 ) + texture2D( t, vUv - d * 1.41 ) ) * .304 + ( texture2D( t, vUv + d * 3.29 ) + texture2D( t, vUv - d * 3.29 ) ) * .094; }`);
-  L.final = sm({ t: { value: null }, b: { value: null }, uBand: { value: new THREE.Vector4(.12, .02, .66, .92) }, uRush: { value: 0 }, uBlur: { value: 1 }, uFade: { value: 0 }, uHeat: { value: 0 }, uSec: AIR.uSec, uGrade: { value: new THREE.Vector2(0, 1) } }, `uniform sampler2D t, b; uniform vec4 uBand; uniform vec2 uGrade; uniform float uRush, uBlur, uFade, uHeat, uSec; varying vec2 vUv;
-    void main() { vec2 at = vUv; if ( uHeat > .01 ) at += vec2( sin( vUv.y * 160. - uSec * 7. ) + sin( vUv.y * 71. - uSec * 4.3 ), .6 * sin( vUv.x * 60. + uSec * 5. ) ) * .0009 * uHeat * smoothstep( .3, .5, vUv.y ) * smoothstep( .86, .56, vUv.y ); vec3 c = texture2D( t, at ).rgb;
-      if ( uRush > .01 ) { vec2 d = ( vUv - vec2( .5, .5 ) ) * uRush * .05; float k = smoothstep( .1, .6, length( vUv - vec2( .5, .46 ) ) ); vec3 s = c; for ( int i = 1; i < 6; i ++ ) s += texture2D( t, vUv - d * float( i ) * .5 ).rgb; c = mix( c, s / 6., k ); }
-      float m = max( smoothstep( uBand.x, uBand.y, vUv.y ), smoothstep( uBand.z, uBand.w, vUv.y ) ) * uBlur;
-      if ( m > .003 ) { vec3 s = texture2D( b, vUv ).rgb; c = mix( c, s, m ); }
-      if ( uGrade.x > 0. ) { c = clamp( c, 0., 1. ); c = mix( c, c * c * ( 3. - 2. * c ), uGrade.x ); c = max( vec3( 0. ), mix( vec3( dot( c, vec3( .26, .62, .12 ) ) ), c, uGrade.y ) ); }
-      vec2 q = vUv - .5; c *= 1. - dot( q, q ) * .26; gl_FragColor = vec4( c * ( 1. - uFade ), 1. ); }`);
+  L.final = sm({ t: { value: null }, px: { value: new THREE.Vector2() }, uUp: { value: 0 }, uSharp: { value: .5 }, uFade: { value: 0 }, uHeat: { value: 0 }, uSec: AIR.uSec, uGrade: { value: new THREE.Vector2(0, 1) } }, `uniform sampler2D t; uniform vec2 px, uGrade; uniform float uUp, uSharp, uFade, uHeat, uSec; varying vec2 vUv;
+    float lum( vec3 c ) { return dot( c, vec3( .3, .59, .11 ) ); }
+    vec3 look( vec2 p ) { return texture2D( t, p ).rgb; }
+    vec3 large( vec2 uv ) { // a smooth curve through four dots each way, in five looks
+      vec2 p = uv / px, c = floor( p - .5 ) + .5, f = p - c, w0 = f * ( -.5 + f * ( 1. - .5 * f ) ), w1 = 1. + f * f * ( -2.5 + 1.5 * f ), w2 = f * ( .5 + f * ( 2. - 1.5 * f ) ), w3 = f * f * ( -.5 + .5 * f ), w = w1 + w2, m = ( c + w2 / w ) * px, a = ( c - 1. ) * px, b = ( c + 2. ) * px;
+      float k0 = w.x * w0.y, k1 = w0.x * w.y, k2 = w.x * w.y, k3 = w3.x * w.y, k4 = w.x * w3.y; return max( vec3( 0. ), ( look( vec2( m.x, a.y ) ) * k0 + look( vec2( a.x, m.y ) ) * k1 + look( m ) * k2 + look( vec2( b.x, m.y ) ) * k3 + look( vec2( m.x, b.y ) ) * k4 ) / ( k0 + k1 + k2 + k3 + k4 ) ); }
+    void main() { vec2 at = vUv; if ( uHeat > .01 ) at += vec2( sin( vUv.y * 160. - uSec * 7. ) + sin( vUv.y * 71. - uSec * 4.3 ), .6 * sin( vUv.x * 60. + uSec * 5. ) ) * .0009 * uHeat * smoothstep( .3, .5, vUv.y ) * smoothstep( .86, .56, vUv.y );
+      vec3 n = look( at + vec2( 0., px.y ) ), s = look( at - vec2( 0., px.y ) ), e = look( at + vec2( px.x, 0. ) ), w = look( at - vec2( px.x, 0. ) ), c;
+      if ( uUp > .5 ) { c = large( at ); float a = lum( n ) - lum( s ), b = lum( e ) - lum( w ), g = length( vec2( a, b ) ); vec2 d = vec2( - a, b ) / max( g, .0001 ) * px * .7; c = mix( c, .5 * ( look( at + d ) + look( at - d ) ), .55 * smoothstep( .1, .4, g ) ); /* along an edge, so that it has no steps */ } else c = look( at );
+      vec3 lo = min( min( n, s ), min( e, w ) ), hi = max( max( n, s ), max( e, w ) ), k3 = max( - min( lo, c ) / ( 4. * hi + .001 ), ( 1. - max( hi, c ) ) / ( 4. * lo - 4.001 ) ); float k = clamp( max( k3.r, max( k3.g, k3.b ) ), - .1875, 0. ) * uSharp;
+      c = clamp( ( c + k * ( n + s + e + w ) ) / ( 1. + 4. * k ), 0., 1. );
+      if ( uGrade.x > 0. ) { c = mix( c, c * c * ( 3. - 2. * c ), uGrade.x ); c = max( vec3( 0. ), mix( vec3( dot( c, vec3( .26, .62, .12 ) ) ), c, uGrade.y ) ); }
+      vec2 q = vUv - .5; c *= 1. - dot( q, q ) * .2; gl_FragColor = vec4( c * ( 1. - uFade ), 1. ); }`);
 }
-const LEVELS = [{ dpr: 2, aa: 4, blur: 1 }, { dpr: 1.6, aa: 4, blur: 1 }, { dpr: 1.3, aa: 4, blur: 1 }, { dpr: 1.15, aa: 2, blur: 0 }, { dpr: .9, aa: 0, blur: 0 }];
+const LEVELS = [[1, 4, 1], [.83, 4, 1], [.73, 4, 1], [.63, 4, 1], [.54, 4, 1], [.45, 4, .84], [.37, 2, .7]].map(([k, aa, out]) => ({ k, aa, out })); // k: how many of the screen's dots are drawn, each way. out: how many are filled in the last step
 function sizeLens(w, h, level) {
-  const L = G.lens, q = LEVELS[level], dpr = Math.min(window.devicePixelRatio || 1, q.dpr), W = Math.max(2, Math.round(w * dpr)), H = Math.max(2, Math.round(h * dpr));
+  const L = G.lens, q = LEVELS[level], full = Math.min(window.devicePixelRatio || 1, 3), d = full * Math.min(1, Math.sqrt(3.4e6 / Math.max(1, w * h * full * full))), W = Math.max(2, Math.round(w * d * q.k)), H = Math.max(2, Math.round(h * d * q.k)), CW = Math.max(2, Math.round(w * d * q.out)), CH = Math.max(2, Math.round(h * d * q.out));
   if (L.W === W && L.H === H && L.level === level && L.rt) return;
-  L.level = level; L.W = W; L.H = H; G.R.setPixelRatio(1); G.R.setSize(W, H, false);
-  for (const k of ['rt', 'h1', 'q1', 'q2']) if (L[k]) L[k].dispose();
-  L.rt = new THREE.WebGLRenderTarget(W, H, { samples: G.R.capabilities.isWebGL2 ? q.aa : 0, colorSpace: THREE.SRGBColorSpace, depthBuffer: true }); L.rt.isXRRenderTarget = true; L.rt.texture.internalFormat = 'RGBA8'; // keeps finished colours, not raw light, in the buffer
-  const small = (d) => new THREE.WebGLRenderTarget(Math.ceil(W / d), Math.ceil(H / d), { depthBuffer: false });
-  L.h1 = small(2); L.q1 = small(4); L.q2 = small(4); L.on = !!q.blur;
+  L.level = level; L.W = W; L.H = H; G.R.setSize(W, H, false); const c = G.R.domElement; c.width = CW; c.height = CH; G.R.setViewport(0, 0, CW, CH); // what measures itself in dots means those that are drawn; only the last step fills the whole screen
+  if (L.rt) L.rt.dispose(); L.rt = new THREE.WebGLRenderTarget(W, H, { samples: G.R.capabilities.isWebGL2 ? q.aa : 0, colorSpace: THREE.SRGBColorSpace, depthBuffer: true }); L.rt.isXRRenderTarget = true; L.rt.texture.internalFormat = 'RGBA8'; // keeps finished colours, not raw light, in the buffer
+  const u = L.final.uniforms; u.px.value.set(1 / W, 1 / H); u.uUp.value = CW > W * 1.02 ? 1 : 0; u.uSharp.value = u.uUp.value ? .9 : .55;
 }
 function renderView(scene, cam, o = {}) {
   const L = G.lens, R = G.R, open = G.table && G.table.grove; R.info.reset(); if (open) { cam.updateMatrixWorld(); open.see(cam); const far = Math.min(2600, G.scene.fog.far * 1.04), c = cam.position; for (const m of G.table.pieces || []) { const b = m.geometry.boundingSphere; m.visible = b.center.distanceTo(c) - b.radius < far; } }
   R.setRenderTarget(L.rt); R.render(scene, cam);
-  const soft1 = L.on && !open && screen !== 'race' ? .6 * (o.blur ?? 1) : 0; if (soft1) { // a little depth behind the menus. On the road everything is sharp: that kind of blur makes a town look like a toy
-    L.down.uniforms.t.value = L.rt.texture; L.down.uniforms.px.value.set(1 / L.W, 1 / L.H); blit(L.down, L.h1);
-    L.down.uniforms.t.value = L.h1.texture; L.down.uniforms.px.value.set(1 / L.h1.width, 1 / L.h1.height); blit(L.down, L.q1);
-    for (let i = 0; i < 2; i++) { const k = 1 + i * 1.1; L.blur.uniforms.t.value = L.q1.texture; L.blur.uniforms.d.value.set(k / L.q1.width, 0); blit(L.blur, L.q2); L.blur.uniforms.t.value = L.q2.texture; L.blur.uniforms.d.value.set(0, k / L.q1.height); blit(L.blur, L.q1); }
-  }
-  const u = L.final.uniforms; u.t.value = L.rt.texture; u.b.value = L.q1.texture; u.uBlur.value = soft1; if (open) u.uGrade.value.set(.5, 1.14); else u.uGrade.value.set(0, 1); u.uRush.value = o.rush || 0; u.uFade.value = o.fade || 0; if (o.band) u.uBand.value.set(...o.band);
-  blit(L.final, null);
+  const u = L.final.uniforms; u.t.value = L.rt.texture; if (open) u.uGrade.value.set(.5, 1.14); else u.uGrade.value.set(0, 1); u.uFade.value = o.fade || 0; blit(L.final, null);
 }
 
 /* ---------- things found on a table ---------- */
@@ -4431,7 +4428,7 @@ function bled(c) { // the see-through parts keep the colour of the leaves, or ev
 }
 const LEAF_FS = (far) => `varying float vB; ${far ? '' : 'varying vec3 vP; '}uniform sampler2D map, uGrain; uniform vec3 uKey, uSky, uLamp; varying vec2 vUv; varying vec3 vN, vC; varying float vS; ${WX_PARS}
   #include <fog_pars_fragment>
-  void main() { vec4 t = texture2D( map, vUv ); vec2 px = vUv * ${far ? 'vec2( 256. )' : 'vec2( 512., 256. )'}; float lod = max( 0., .5 * log2( max( dot( dFdx( px ), dFdx( px ) ), dot( dFdy( px ), dFdy( px ) ) ) + 1e-6 ) ), al = t.a * ( 1. + lod * .2 )${far ? '' : ' * ( vUv.x > .5 ? 1. : smoothstep( .1, .4, abs( dot( normalize( cross( dFdx( vP ), dFdy( vP ) ) ), normalize( vP ) ) ) ) )'}, w = max( fwidth( al ), .0001 ), a = clamp( ( al - ${far ? '.4' : '.42'} ) / w + .5, 0., 1. ); if ( a < .1 || t.a < .1 ) discard; vec3 c = pow( t.rgb, vec3( 2.2 ) ) * vC; vec3 n = normalize( vN ); c = mix( c, vec3( .8, .86, .95 ), smoothstep( .2, .95, n.y + uWx.y * .7 - .25 ) * min( 1., uWx.y * 1.3 ) * .85 * smoothstep( .3, .62, dot( t.rgb, vec3( .3, .5, .2 ) ) + n.y * .12 ) ); c = mix( c, vec3( .6, .4, .2 ), uWx.z * .25 );
+  void main() { vec4 t = texture2D( map, vUv ); vec2 px = vUv * ${far ? 'vec2( 256. )' : 'vec2( 512., 256. )'}; float lod = max( 0., .5 * log2( max( dot( dFdx( px ), dFdx( px ) ), dot( dFdy( px ), dFdy( px ) ) ) + 1e-6 ) ), al = t.a * ( 1. + lod * .2 )${far ? '' : ' * ( vUv.x > .5 ? 1. - smoothstep( .11, .25, length( vec2( dFdx( vUv.x ), dFdy( vUv.x ) ) ) ) : smoothstep( 0., .006 * exp2( lod ), min( .497 - vUv.x, min( vUv.x + .001, min( vUv.y, 1. - vUv.y ) ) ) ) * smoothstep( .1, .4, abs( dot( normalize( cross( dFdx( vP ), dFdy( vP ) ) ), normalize( vP ) ) ) ) )'}, w = max( fwidth( al ), .0001 ), a = clamp( ( al - ${far ? '.4' : '.42'} ) / w + .5, 0., 1. ); if ( a < .1 || t.a < .1 ) discard; vec3 c = pow( t.rgb, vec3( 2.2 ) ) * vC; vec3 n = normalize( vN ); c = mix( c, vec3( .8, .86, .95 ), smoothstep( .2, .95, n.y + uWx.y * .7 - .25 ) * min( 1., uWx.y * 1.3 ) * .85 * smoothstep( .3, .62, dot( t.rgb, vec3( .3, .5, .2 ) ) + n.y * .12 ) ); c = mix( c, vec3( .6, .4, .2 ), uWx.z * .25 );
     float s = dot( n, uLamp ); vec3 k = uKey / max( uLamp.y, .16 ) * ( max( s, 0. ) * .74 + .2 * max( .5 - s, 0. ) + .1 ); c *= k * vS + uSky * ( .34 + .42 * max( n.y, -.2 ) ) * ( .45 + .55 * vS ) + vec3( 1., .88, .68 ) * vB * ( .35 + .65 * vS ); gl_FragColor = vec4( c, a );
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -4448,7 +4445,7 @@ function leafMat(map, L, far) {
       void main() { vUv = uv; mat4 M = modelMatrix * instanceMatrix; vec4 w = M * vec4( position, 1. ); float h = length( M[ 1 ].xyz ), q = aB.y * h * .012 * uGust; w.x += sin( uSec * 1.9 + w.x * .21 + w.z * .17 ) * q + sin( uSec * 5.3 + position.x * 40. ) * q * .3; w.z += cos( uSec * 1.6 + w.x * .19 ) * q; vN = normalize( mat3( M ) * normal ); vC = aTint; vS = aB.x; vB = SHONE( w.xyz ); vec4 mvPosition = viewMatrix * w; vP = mvPosition.xyz; gl_Position = projectionMatrix * mvPosition;
       #include <fog_vertex>
       }`), fragmentShader: LEAF_FS(far) });
-  Object.assign(m.uniforms, { map: { value: map }, uGrain: { value: G.grain }, uKey: { value: L.key }, uSky: { value: L.sky }, uLamp: { value: L.lamp }, uGust: L.gust || (L.gust = { value: 1 }) }); wxUniforms(m.uniforms); if (L.lit) { m.defines = { LIT: '' }; m.uniforms.uHead = G.heads; m.uniforms.uHeadY = G.headsY; m.uniforms.uBeam = G.beam; } return m;
+  Object.assign(m.uniforms, { map: { value: map }, uGrain: { value: G.grain }, uKey: { value: L.key }, uSky: { value: L.sky }, uLamp: { value: L.lamp }, uGust: L.gust || (L.gust = { value: 1 }) }); if (G.R.capabilities.isWebGL2) for (const k of ['vertexShader', 'fragmentShader']) m[k] = m[k].replace('varying vec2 vUv;', 'centroid varying vec2 vUv;'); /* never looked up beyond the edge of the leaf: there is bark next to it on the sheet, and every crown had a dotted line round it */ wxUniforms(m.uniforms); if (L.lit) { m.defines = { LIT: '' }; m.uniforms.uHead = G.heads; m.uniforms.uHeadY = G.headsY; m.uniforms.uBeam = G.beam; } return m;
 }
 // a portrait of the near tree, for the far ones
 function treeShot(geo, map) {
@@ -4730,7 +4727,7 @@ const GROUND = {
   tar: () => weaveSoft((g, W, r) => { g.fillStyle = '#6d6f73'; g.fillRect(0, 0, W, W); for (let i = 0; i < 26000; i++) { g.fillStyle = i % 2 ? 'rgba(255,255,255,.07)' : 'rgba(0,0,0,.1)'; const q = 1 + r() * 2; g.fillRect(r() * W, r() * W, q, q); } for (let i = 0; i < 5; i++) { g.strokeStyle = 'rgba(20,20,24,.16)'; g.lineWidth = 9; g.beginPath(); const x = r() * W, y = r() * W; g.moveTo(x, y); g.quadraticCurveTo(x + 90, y + 40, x + 170, y + (r() - .5) * 160); g.stroke(); } }),
 };
 // racing asphalt: fine stones, seams, a few mended places, white lines at the edges. Across: the whole road. Along: 42 metres
-const raceRoad = (C, hw) => sheet(G.small ? 768 : 1024, G.small ? 1536 : 2048, (g, W, H) => {
+const raceRoad = (C, hw) => sheet(1024, 2048, (g, W, H) => {
   const r = seeded(6), X = W / (2 * hw), Y = H / 42, both = f => { for (const d of [-H, 0, H]) f(d); }; g.fillStyle = C.road; g.fillRect(0, 0, W, H);
   for (let i = 0; i < 54; i++) { const x = r() * W, y = r() * H, R = 70 + r() * 230, a = i % 2 ? '255,250,240' : '20,22,28', q = .03 + r() * .045; both(d => { const s = g.createRadialGradient(x, y + d, 0, x, y + d, R); s.addColorStop(0, `rgba(${a},${q})`); s.addColorStop(1, `rgba(${a},0)`); g.fillStyle = s; g.fillRect(x - R, y + d - R, 2 * R, 2 * R); }); }
   for (let i = 0; i < 90000; i++) { const k = i % 4; g.fillStyle = k < 2 ? 'rgba(20,20,24,.13)' : k < 3 ? 'rgba(255,252,244,.1)' : 'rgba(188,168,138,.07)'; const q = 1 + r() * .9; g.fillRect(r() * W, r() * H, q, q); }
@@ -4778,7 +4775,7 @@ const STAGEGROUND = {
 
 /* ----- the road, 42 metres of it. The picture reaches a little beyond both edges ----- */
 const FRAY = .8; // how far
-const stageArt = (kind, C, hw) => sheet(G.small ? 768 : 1024, G.small ? 1536 : 2048, (g, W, H) => {
+const stageArt = (kind, C, hw) => sheet(1024, 2048, (g, W, H) => {
   const r = seeded(kind.length * 9 + 2), X = W / (2 * (hw + FRAY)), Y = H / 42, at = lat => W / 2 + lat * X, both = f => { for (const d of [-H, 0, H]) f(d); };
   const cloud = (n, cols, a, s0, s1) => { for (let i = 0; i < n; i++) { const x = r() * W, y = r() * H, R = s0 + r() * s1, z = rgb(cols[i % cols.length]), q = a * (.5 + r()); both(d => { const s = g.createRadialGradient(x, y + d, 0, x, y + d, R); s.addColorStop(0, `rgba(${z},${q})`); s.addColorStop(1, `rgba(${z},0)`); g.fillStyle = s; g.fillRect(x - R, y + d - R, 2 * R, 2 * R); }); } };
   const track = (lat, w, col, a, seed) => { const q = seeded(seed); for (let y = 0; y < H; y += 5) { const t = y / H * TAU, off = (Math.sin(t * 2 + seed) * .13 + Math.sin(t * 3 + seed * 2) * .08) * X, ww = w * X * (.9 + .2 * Math.sin(t * 5 + seed)), s = g.createLinearGradient(at(lat) + off - ww / 2, 0, at(lat) + off + ww / 2, 0), z = rgb(col); s.addColorStop(0, `rgba(${z},0)`); s.addColorStop(.3, `rgba(${z},${a})`); s.addColorStop(.7, `rgba(${z},${a})`); s.addColorStop(1, `rgba(${z},0)`); g.fillStyle = s; g.fillRect(at(lat) + off - ww / 2, y, ww, 5.4); } };
@@ -7778,7 +7775,7 @@ function wayData(k) {
 }
 // Two pictures without lines on them, so that every street and square joins up with the next.
 function tarPlain(size) {
-  const r = seeded(8); return sheet(size, size, (g, W) => { const k = W / 1024, all = f => { for (const X of [-1024, 0, 1024]) for (const Y of [-1024, 0, 1024]) { g.save(); g.translate(X, Y); f(); g.restore(); } }; g.scale(k, k); g.fillStyle = '#a7a29b'; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 9000; i++) { const v = 128 + r() * 84; g.fillStyle = `rgba(${v + 2},${v},${v - 5},.5)`; g.fillRect(r() * 1024, r() * 1024, 2 + r() * 3.4, 2 + r() * 3.4); }
+  const r = seeded(8); return sheet(size, size, (g, W) => { const k = W / 1024, all = f => { for (const X of [-1024, 0, 1024]) for (const Y of [-1024, 0, 1024]) { g.save(); g.translate(X, Y); f(); g.restore(); } }; g.scale(k, k); g.fillStyle = '#a7a29b'; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 60; i++) { const x = r() * 1024, y = r() * 1024, R = 60 + r() * 190, c = i % 2 ? '70,68,68' : '206,202,196', q = .05 + r() * .06; all(() => { const s = g.createRadialGradient(x, y, 0, x, y, R); s.addColorStop(0, `rgba(${c},${q})`); s.addColorStop(1, `rgba(${c},0)`); g.fillStyle = s; g.fillRect(x - R, y - R, 2 * R, 2 * R); }); } for (let i = 0; i < 64000; i++) { const u = i % 5; g.fillStyle = u < 2 ? 'rgba(70,68,70,.2)' : u < 4 ? 'rgba(214,210,203,.2)' : 'rgba(150,132,112,.2)'; const q = 1 + r() * 1.3; g.fillRect(r() * 1024, r() * 1024, q, q); } /* fine stones */
     for (let i = 0; i < 13; i++) { const c = r() < .62 ? `rgba(77,74,72,${.05 + r() * .1})` : 'rgba(198,194,188,.11)', x = r() * 1024, y = r() * 1024, a = 60 + r() * 210, b = 50 + r() * 180; all(() => { g.fillStyle = c; g.fillRect(x, y, a, b); }); } g.lineWidth = 2.4; for (let i = 0; i < 9; i++) { let x = r() * 1024, y = r() * 1024; const p = [[x, y]]; for (let j = 0; j < 9; j++) p.push([x += (r() - .5) * 60, y += r() * 62]); all(() => { g.strokeStyle = 'rgba(52,51,56,.24)'; g.beginPath(); p.forEach(([a, b], j) => j ? g.lineTo(a, b) : g.moveTo(a, b)); g.stroke(); }); }
     for (const [x, y] of [[380, 700], [860, 240]]) { g.fillStyle = '#7f7e83'; g.beginPath(); g.arc(x, y, 27, 0, TAU); g.fill(); g.strokeStyle = '#a9a8ac'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 21, 0, TAU); g.stroke(); } });
 }
@@ -9507,7 +9504,7 @@ const Steer = (() => {
    A code is kept for good: phones that have raced together can ask at each other's door whether a race is open, without a new link.
    This file knows nothing about cars.   */
 const PHONE = {
-  v: 'f1a8c4e8', seats: 6, meet: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'],
+  v: 'b065d224', seats: 6, meet: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'],
   offices: [['wss://broker.emqx.io:8084/mqtt'], ['wss://broker.hivemq.com:8884/mqtt'], ['wss://test.mosquitto.org:8081/mqtt'], ['wss://mqtt.eclipseprojects.io/mqtt'], ['wss://public.cloud.shiftr.io', 'public', 'public']],
 };
 const LETTERS = 'abcdefghjkmnpqrstuvwxyz23456789', CODE = 10, atHome = () => /^https?:$/.test(location.protocol) && !/claude|anthropic/.test(location.hostname) && !(window.claude && (window.claude.use || window.claude.hot)); // on the game's own website phones can reach each other; inside Claude they cannot
@@ -10624,7 +10621,7 @@ function beside() { // keep the car in the part of the screen the panel leaves f
 const cloth = $('cloth');
 const slide = () => new Promise(r => setTimeout(r, calm ? 0 : 440));
 async function cover(text) { $('wait').textContent = text; progress(.08); cloth.classList.add('below'); cloth.classList.remove('off'); void cloth.offsetWidth; cloth.classList.remove('below'); await slide(); }
-async function uncover() { progress(1); cloth.classList.add('off'); await rest(); }
+async function uncover() { if (!cloth.classList.contains('off') && !busy && !Q.locked && !window.__quick && G.table && !G.table.gauged) { for (let i = 0; i < 3; i++) await new Promise(r => { requestAnimationFrame(r); setTimeout(r, 400); }); if (!busy) gauge(); } progress(1); cloth.classList.add('off'); await rest(); }
 const progress = p => { document.querySelector('#bar i').style.width = Math.round(p * 100) + '%'; };
 async function useTable(i, sp) {
   const s = stamp(i, sp); if (G.table && G.table.stamp === s) return;
@@ -10993,12 +10990,21 @@ function drawGhost() {
   m.position.set(lerp(d[i * 4], d[i * 4 + 4], f), lerp(d[i * 4 + 1], d[i * 4 + 5], f) + .02, lerp(d[i * 4 + 2], d[i * 4 + 6], f)); m.rotation.set(0, d[i * 4 + 3] + wrapAng(d[i * 4 + 7] - d[i * 4 + 3]) * f, 0);
 }
 
-/* ----- keep it smooth: drop sharpness, then lens blur, if frames run long ----- */
-const Q = { level: coarse ? 1 : 0, sum: 0, n: 0, rest: 1.5, before: 0, locked: false };
-function watch(dt) {
-  if (Q.locked || busy || paused) return; if (Q.rest > 0) { Q.rest -= dt; return; } Q.sum += dt; Q.n++; if (Q.sum < 1.3) return; const avg = Q.sum / Q.n; Q.sum = Q.n = 0;
-  if (Q.before) { if (avg > Q.before * .93 && avg < .036) { Q.level--; Q.locked = true; size(); return; } Q.before = 0; } // no gain: the phone itself is capping the frame rate
-  if (avg > 1 / 49 && Q.level < LEVELS.length - 1) { Q.before = avg; Q.level++; Q.rest = .7; size(); }
+/* ----- as sharp as this phone can, and smooth ----- */
+const Q = { level: coarse ? 2 : 0, locked: false, list: [], sum: 0, rest: 1.5, good: 0, before: 0, slow: 1 / 49, roof: 1, tried: 0 };
+const ENOUGH = .012, BEST = coarse ? 1 : 0; // how much of a sixtieth of a second one picture may take when it is measured by itself
+function gauge() { // behind the curtain: a small and a large picture of this place, each timed to the very end. From the two, the sharpest size this phone can keep up with
+  if (Q.locked || window.__quick || !G.table || !G.R || G.table.gauged) return; G.table.gauged = true; Q.rest = 1.6; Q.tried = Q.good = Q.before = 0; Q.roof = BEST; Q.list.length = 0; Q.sum = 0;
+  try {
+    const gl = G.R.getContext(), dot = new Uint8Array(4), w = innerWidth, h = innerHeight, shot = () => { renderView(G.scene, G.cam); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, dot); }, time = l => { sizeLens(w, h, l); shot(); let best = 9; for (let i = 0; i < 4 && best > .003 && (best > 1 || best < .07); i++) { const t = performance.now(); shot(); best = Math.min(best, (performance.now() - t) / 1000); } return best; }, dots = l => LEVELS[l].k ** 2;
+    const lo = LEVELS.length - 2, a = time(lo); let l = LEVELS.length - 1; if (a < .045) { const hi = a < .012 ? 0 : 3, b = Math.max(a, time(hi)), k = (b - a) / (dots(hi) - dots(lo)), base = a - k * dots(lo), may = Math.max(ENOUGH, base + .0035); for (l = BEST; l < LEVELS.length - 1 && base + k * dots(l) > may; l++); /* where the dots are not what takes the time, there is no point in saving them */ Q.told = [a, b]; } Q.level = l; Q.roof = Math.max(BEST, l - 1);
+  } catch (e) { console.warn('could not measure', e); } size();
+}
+function watch(dt) { // while driving: by the middle one of the last second's pictures, so that a single hiccup counts for nothing
+  if (Q.locked || busy || paused) return; if (dt > .25) { Q.rest = Math.max(Q.rest, .5); return; } if (Q.rest > 0) { Q.rest -= dt; return; } Q.list.push(dt); Q.sum += dt; if (Q.sum < 1.2 || Q.list.length < 20) return; const L = Q.list.sort((a, b) => a - b), mid = L[L.length >> 1]; Q.list = []; Q.sum = 0;
+  if (Q.before) { const was = Q.before; Q.before = 0; if (mid > was * .93 && Q.level > 0) { Q.level--; Q.slow = Math.max(Q.slow, mid * 1.2); Q.rest = .6; size(); return; } } /* fewer dots, and no quicker: then it is not the dots, and they may stay */
+  if (mid > Q.slow) { Q.good = 0; if (Q.up) { Q.roof = Q.level + 1; Q.tried++; } Q.up = 0; if (Q.level < LEVELS.length - 1) { Q.before = mid; Q.level = Math.min(LEVELS.length - 1, Q.level + (mid > .034 ? 2 : 1)); Q.rest = .6; size(); } return; }
+  Q.up = 0; if (mid < .0179 && Q.level > Q.roof && Q.tried < 3) { if (++Q.good >= (mid < .0125 ? 2 : 4)) { Q.good = 0; Q.up = 1; Q.level--; Q.rest = .5; size(); } } else Q.good = 0; // room to spare: one step sharper, and back if that was too much
 }
 function size() { sizeLens(innerWidth, innerHeight, Q.level); }
 let seenW = 0, seenH = 0; // some phones report the new shape late, or not at all, after being turned: so look every frame too
