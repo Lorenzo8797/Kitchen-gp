@@ -104,8 +104,8 @@
  "launch_handler": {
   "client_mode": "navigate-existing"
  },
- "background_color": "#26292b",
- "theme_color": "#26292b",
+ "background_color": "#d71f2b",
+ "theme_color": "#d71f2b",
  "icons": [
   {
    "src": "sign-192.png",
