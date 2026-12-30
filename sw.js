@@ -1,5 +1,5 @@
 // Keeps the whole game on the phone, so that the app also opens without internet. Online, the newest copy always comes first.
-const KEEP = 'all-roads-3', ENGINE = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js', LETTERS = 'https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,500;0,600;0,700;0,800;0,900;1,900&family=Shrikhand&display=swap', FAR = /^https:..(cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)/; // the 3D engine and the lettering never change under the same address
+const KEEP = 'all-roads-4', ENGINE = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js', LETTERS = 'https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,500;0,600;0,700;0,800;0,900;1,900&family=Shrikhand&display=swap', FAR = /^https:..(cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)/; // the 3D engine and the lettering never change under the same address
 const had = q => caches.match(q, { ignoreVary: true });
 async function pack() { // everything the game needs, fetched once when it moves in
   const c = await caches.open(KEEP), get = async u => { if (await c.match(u, { ignoreVary: true })) return; const r = await fetch(u, { mode: 'cors', credentials: 'omit' }); if (r.ok) await c.put(u, r); };
